@@ -1,0 +1,26 @@
+require("dotenv/config");
+const prisma = require("../lib/prisma.js");
+
+async function main() {
+  const admin = await prisma.user.upsert({
+    where: { username: "admin" },
+    update: {},
+    create: {
+      username: "admin",
+      password: process.env.ADMINPASSWORD,
+      admin: true,
+    },
+  });
+
+  console.log({ admin });
+}
+
+main()
+  .then(async () => {
+    await prisma.$disconnect();
+  })
+  .catch(async (e) => {
+    console.error(e);
+    await prisma.$disconnect();
+    process.exit(1);
+  });
