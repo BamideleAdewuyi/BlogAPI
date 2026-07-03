@@ -29,6 +29,8 @@ model Comment {
   author    User @relation(fields: [authorId], references: [id], onDelete: Cascade)
   authorId  Int
   postedAt  DateTime
+  onPost    Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId    Int
 }
 
 model Post {
@@ -39,4 +41,5 @@ model Post {
   author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
   authorId Int
   postedAt DateTime?
+  comments Comment[]
 }
