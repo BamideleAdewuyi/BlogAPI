@@ -1,7 +1,7 @@
 const { Router } = require("express");
 const postController = require("../controllers/postController");
-const router = Router();
+const postRouter = Router();
 
-router.get('/', postController.allPostsGet);
+postRouter.get('/', postController.allPostsGet);
 
-module.exports = router;
+module.exports = postRouter;
