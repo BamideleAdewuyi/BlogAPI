@@ -1,4 +1,11 @@
-const prisma = require("../lib/prisma.js")
+const prisma = require("../lib/prisma.js");
+
+async function findUserById({ userId }) {
+    const user = prisma.user.findUnique({
+        where: { id: userId }
+    });
+    return user;
+}
 
 async function findAllPosts() {
     const posts = prisma.post.findMany();
@@ -24,6 +31,7 @@ async function findAllComments() {
 }
 
 module.exports = {
+    findUserById,
     findAllPosts,
     findAllComments,
     createNewPost,
