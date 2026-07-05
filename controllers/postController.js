@@ -5,6 +5,16 @@ async function allPostsGet(req, res) {
     res.json({ posts: posts });
 }
 
+async function newPostPost(req, res) {
+    const title = req.body.title;
+    const text = req.body.text;
+    const published = req.body.published;
+    const authorId = req.body.authorId;
+    const post = await db.createNewPost({ authorId, title, text, published });
+    res.json(post);
+}
+
 module.exports = {
     allPostsGet,
+    newPostPost,
 }
