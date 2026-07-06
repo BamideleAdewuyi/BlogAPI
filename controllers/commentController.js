@@ -8,9 +8,8 @@ async function allCommentsGet(req, res) {
 async function newCommentPost(req, res) {
     const text = req.body.text;
     const authorId = req.body.authorId;
-    const postedAt = Date.now();
     const postId = req.body.postId;
-    const comment = await db.createNewComment({ text, authorId, postedAt, postId });
+    const comment = await db.createNewComment({ text, authorId, postId });
     res.json(comment);
 }
 
