@@ -7,8 +7,8 @@ async function userGet(req, res) {
 }
 
 async function newUserPost(req, res) {
-    const username = req.username;
-    const password = req.password;
+    const username = req.body.username;
+    const password = req.body.password;
     const user = await db.createNewUser({ username, password });
     res.json({ user: user });
 }
