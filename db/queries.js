@@ -35,6 +35,17 @@ async function createNewUser({ username, password }) {
     return user;
 }
 
+async function createNewComment({ text, authorId, postedAt, postId }) {
+    const comment = await prisma.comment.create({
+        data: {
+            text: text,
+            authorId: authorId,
+            postedAt: postedAt,
+            postId: postId,
+        }
+    })
+}
+
 async function findAllComments() {
     const comments = await prisma.comment.findMany();
     return comments
@@ -46,4 +57,5 @@ module.exports = {
     findAllComments,
     createNewPost,
     createNewUser,
+    createNewComment,
 }
