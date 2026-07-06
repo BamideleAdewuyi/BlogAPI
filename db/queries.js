@@ -1,14 +1,14 @@
 const prisma = require("../lib/prisma.js");
 
 async function findUserById({ userId }) {
-    const user = prisma.user.findUnique({
+    const user = await prisma.user.findUnique({
         where: { id: userId }
     });
     return user;
 }
 
 async function findAllPosts() {
-    const posts = prisma.post.findMany();
+    const posts = await prisma.post.findMany();
     return posts;
 }
 
