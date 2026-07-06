@@ -20,7 +20,7 @@ async function createNewPost({ authorId, title, text, published }) {
             authorId: authorId,
             published: published
         }
-    })
+    });
     return post;
 }
 
@@ -31,7 +31,8 @@ async function createNewUser({ username, password }) {
             password: password,
             admin: false,
         }
-    })
+    });
+    return user;
 }
 
 async function findAllComments() {
