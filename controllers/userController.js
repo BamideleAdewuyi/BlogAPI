@@ -6,6 +6,14 @@ async function userGet(req, res) {
     res.json({ user: user });
 }
 
+async function newUserPost(req, res) {
+    const username = req.username;
+    const password = req.password;
+    const user = await db.createNewUser({ username, password });
+    res.json({ user: user });
+}
+
 module.exports = {
     userGet,
+    newUserPost,
 }
