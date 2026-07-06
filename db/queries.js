@@ -35,7 +35,7 @@ async function createNewUser({ username, password }) {
 }
 
 async function findAllComments() {
-    const comments = prisma.comment.findMany();
+    const comments = await prisma.comment.findMany();
     return comments
 }
 
