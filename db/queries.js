@@ -35,15 +35,15 @@ async function createNewUser({ username, password }) {
     return user;
 }
 
-async function createNewComment({ text, authorId, postedAt, postId }) {
+async function createNewComment({ text, authorId, postId }) {
     const comment = await prisma.comment.create({
         data: {
             text: text,
             authorId: authorId,
-            postedAt: postedAt,
             postId: postId,
         }
     })
+    return comment;
 }
 
 async function findAllComments() {
