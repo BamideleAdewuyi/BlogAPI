@@ -14,7 +14,13 @@ async function newPostPost(req, res) {
     res.json(post);
 }
 
+async function deletePost(req, res) {
+    const postId = req.body.postId;
+    const deletedPost = await db.deletePost({ postId });
+}
+
 module.exports = {
     allPostsGet,
     newPostPost,
+    deletePost,
 }
