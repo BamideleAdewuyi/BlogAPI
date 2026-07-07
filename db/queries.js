@@ -24,6 +24,14 @@ async function createNewPost({ authorId, title, text, published }) {
     return post;
 }
 
+async function deletePost({ postId }) {
+    const deletedPost = await prisma.post.delete({
+        where: {
+            id: postId
+        }
+    });
+}
+
 async function createNewUser({ username, password }) {
     const user = await prisma.user.create({
         data: {
@@ -58,4 +66,5 @@ module.exports = {
     createNewPost,
     createNewUser,
     createNewComment,
+    deletePost,
 }
