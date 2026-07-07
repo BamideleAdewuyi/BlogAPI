@@ -54,6 +54,14 @@ async function createNewComment({ text, authorId, postId }) {
     return comment;
 }
 
+async function deleteComment({ commentId }) {
+    const deleteComment = await prisma.comment.delete({
+        where: {
+            id: commentId,
+        }
+    })
+}
+
 async function findAllComments() {
     const comments = await prisma.comment.findMany();
     return comments
@@ -67,4 +75,5 @@ module.exports = {
     createNewUser,
     createNewComment,
     deletePost,
+    deleteComment,
 }
