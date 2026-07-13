@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import PostPreview from "../PostPreview/PostPreview";
 
 function Homepage() {
     const [posts, setPosts] = useState([]);
