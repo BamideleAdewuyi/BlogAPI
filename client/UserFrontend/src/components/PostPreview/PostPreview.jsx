@@ -1,12 +1,11 @@
 import { Link } from "react-router";
 
-function PostPreview({ title, previewText, author }) {
+function PostPreview({ title, previewText }) {
     return(
         <div className="postPreview">
             <h3>{title}</h3>
             <p>{previewText}</p>
-            <p>By {author}</p>
-            {/* <Link>See whole post</Link> */}
+            <Link>See whole post</Link>
         </div>
     )
 }
