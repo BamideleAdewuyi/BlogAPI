@@ -3,7 +3,7 @@ const postController = require("../controllers/postController");
 const postRouter = Router();
 
 postRouter.get('/', postController.allPostsGet);
-postRouter.get('/', postController.allPublishedPostsGet);
+postRouter.get('/published', postController.allPublishedPostsGet);
 postRouter.post('/post/new', postController.newPostPost);
 postRouter.delete('/post/delete', postController.deletePost);
 
