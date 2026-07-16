@@ -6,17 +6,15 @@ function Homepage() {
     useEffect(() => {
         async function getPosts() {
             try {
-                const res = await fetch('http://localhost:8080/');
+                const res = await fetch('http://localhost:8080/published');
                 const json = await res.json();
-                setPosts(json.posts);
+                setPosts(json.publishedPosts);
             } catch (error) {
                 console.log(error);
             }
         }
         getPosts();
     }, [])
-    // console.log(posts.posts)
-    // console.log(typeof(posts.posts))
     return (
         <div>
             <h1>Bloggerman</h1>
