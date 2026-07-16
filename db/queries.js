@@ -12,6 +12,13 @@ async function findAllPosts() {
     return posts;
 }
 
+async function findAllPublishedPosts() {
+    const publishedPosts = await prisma.post.findMany({
+        where: { published: true }
+    });
+    return publishedPosts;
+}
+
 async function createNewPost({ authorId, title, text, published }) {
     const post = await prisma.post.create({
         data: {
@@ -70,6 +77,7 @@ async function findAllComments() {
 module.exports = {
     findUserById,
     findAllPosts,
+    findAllPublishedPosts,
     findAllComments,
     createNewPost,
     createNewUser,
