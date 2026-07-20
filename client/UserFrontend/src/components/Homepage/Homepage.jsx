@@ -21,7 +21,7 @@ function Homepage() {
             <h1>Posts</h1>
             <div>
                 {posts.map(({id, title, text}) => (
-                    <PostPreview key={id} title={title} previewText={text} />
+                    <PostPreview key={id} title={title} previewText={text} id={id} />
                 ))}
             </div>
         </div>
