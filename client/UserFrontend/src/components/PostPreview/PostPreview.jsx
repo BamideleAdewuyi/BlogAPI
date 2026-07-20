@@ -5,7 +5,7 @@ function PostPreview({ title, previewText, id }) {
         <div className="postPreview">
             <h3>{title}</h3>
             <p>{previewText}</p>
-            <Link>See whole post</Link>
+            <Link to={`/post/${id}`}>See whole post</Link>
         </div>
     )
 }
