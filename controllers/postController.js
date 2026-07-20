@@ -11,7 +11,7 @@ async function allPublishedPostsGet(req, res) {
 }
 
 async function postByIdGet(req, res) {
-    const postId = req.params.postId;
+    const postId = Number(req.params.postId);
     const post = await db.findPostById({ postId });
     res.json({ post: post });
 }
