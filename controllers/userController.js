@@ -1,7 +1,7 @@
 const db = require("../db/queries");
 
 async function userGet(req, res) {
-    const userId = req.body.userId;
+    const userId = Number(req.params.userId);
     const user = await db.findUserById({ userId });
     res.json({ user: user });
 }
