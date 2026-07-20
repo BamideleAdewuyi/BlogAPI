@@ -2,7 +2,7 @@ const { Router } = require("express");
 const userController = require("../controllers/userController")
 const userRouter = Router();
 
-userRouter.get('/', userController.userGet);
+userRouter.get('/user/:userId', userController.userGet);
 userRouter.post('/user/new', userController.newUserPost);
 
 
