@@ -1,7 +1,7 @@
 import { useParams } from "react-router";
 import { useEffect, useState } from "react";
 
-function Post({ title, text, author }) {
+function Post() {
     let params = useParams();
     const postId = params.postId;
     const [post, setPost] = useState();
