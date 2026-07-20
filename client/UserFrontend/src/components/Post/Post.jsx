@@ -1,3 +1,5 @@
+import { useParams } from "react-router";
+
 function Post({ title, text, author }) {
     return(
         <div className="post">
