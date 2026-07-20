@@ -16,12 +16,6 @@ async function postByIdGet(req, res) {
     res.json({ post: post });
 }
 
-async function authorByIdGet(req, res) {
-    const authorId = req.authorId;
-    const author = await db.findAuthorById({ authorId });
-    res.json({ author: author });
-}
-
 async function newPostPost(req, res) {
     const title = req.body.title;
     const text = req.body.text;
@@ -43,5 +37,4 @@ module.exports = {
     newPostPost,
     deletePost,
     postByIdGet,
-    authorByIdGet,
 }
