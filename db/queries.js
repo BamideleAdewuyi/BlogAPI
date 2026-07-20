@@ -50,6 +50,15 @@ async function deletePost({ postId }) {
     });
 }
 
+async function findAuthorById({ authorId }) {
+    const author = await prisma.user.findFirst({
+        where: {
+            id: authorId
+        }
+    })
+    return author;
+}
+
 async function createNewUser({ username, password }) {
     const user = await prisma.user.create({
         data: {
@@ -95,5 +104,6 @@ module.exports = {
     createNewComment,
     deletePost,
     deleteComment,
-    findPostById
+    findPostById,
+    findAuthorById
 }
