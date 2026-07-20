@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-function PostPreview({ title, previewText }) {
+function PostPreview({ title, previewText, id }) {
     return(
         <div className="postPreview">
             <h3>{title}</h3>
