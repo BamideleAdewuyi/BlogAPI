@@ -1,20 +1,9 @@
 import { useEffect, useState } from "react";
+import { useOutletContext } from "react-router";
 import PostPreview from "../PostPreview/PostPreview";
 
 function Homepage() {
-    const [posts, setPosts] = useState([]);
-    useEffect(() => {
-        async function getPosts() {
-            try {
-                const res = await fetch('http://localhost:8080/published');
-                const json = await res.json();
-                setPosts(json.publishedPosts);
-            } catch (error) {
-                console.log(error);
-            }
-        }
-        getPosts();
-    }, [])
+    const [posts, setPosts] = useOutletContext();
     return (
         <div>
             <h1>Bloggerman</h1>
