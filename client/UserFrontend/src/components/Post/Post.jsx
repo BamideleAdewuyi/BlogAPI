@@ -17,7 +17,7 @@ function Post() {
             }
         }
         getPost();
-    }, [])
+    }, [postId]);
 
     useEffect(() => {
         if (!post) return;
@@ -31,7 +31,8 @@ function Post() {
             }
         }
         getUser();
-    }, [post])
+    }, [post]);
+
     if (post && user) {
         return(
             <div className="post">
