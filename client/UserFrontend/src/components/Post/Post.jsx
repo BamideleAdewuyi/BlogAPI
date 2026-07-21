@@ -4,14 +4,17 @@ import { useEffect, useState } from "react";
 function Post() {
     let params = useParams();
     const postId = params.postId;
+    const [notFound, setNotFound] = useState(false);
     const [post, setPost] = useState();
     const [user, setUser] = useState();
     useEffect(() => {
         async function getPost() {
+            setNotFound(false);
             try {
                 const res = await fetch(`http://localhost:8080/post/${postId}`);
                 const json = await res.json();
                 setPost(json.post);
+                if (!json.post) setNotFound(true);
             } catch (error) {
                 console.log(error);
             }
@@ -33,7 +36,11 @@ function Post() {
         getUser();
     }, [post]);
 
-    if (post && user) {
+    if (notFound) {
+        return(
+            <h1>Post not found</h1>
+        )
+    } else if (post && user) {
         return(
             <div className="post">
                 <h1>{post.title}</h1>
