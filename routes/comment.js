@@ -4,6 +4,7 @@ const commentRouter = Router();
 
 commentRouter.get('/', commentController.allCommentsGet);
 commentRouter.get('/comment/onPost/:postId', commentController.commentByPostIdGet);
+commentRouter.get('/comment/:id', commentController.commentByIdGet);
 commentRouter.post("/comment/new", commentController.newCommentPost);
 
 module.exports = commentRouter;
