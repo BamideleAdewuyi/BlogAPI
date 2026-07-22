@@ -1,9 +1,7 @@
-function Comment({ text, author, postedAt }) {
+function Comment({ id }) {
     return(
         <div className="comment">
-            <p>{ text }</p>
-            <p>{ author }</p>
-            <p>{ postedAt }</p>
+            
         </div>
     )
 }
