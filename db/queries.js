@@ -94,12 +94,22 @@ async function findCommentsByPostId({ postId }) {
     return comments;
 }
 
+async function findCommentById({ id }) {
+    const comment = await prisma.comment.findUnique({
+        where: {
+            id: id
+        }
+    })
+    return comment;
+}
+
 module.exports = {
     findUserById,
     findAllPosts,
     findAllPublishedPosts,
     findAllComments,
     findCommentsByPostId,
+    findCommentById,
     createNewPost,
     createNewUser,
     createNewComment,
