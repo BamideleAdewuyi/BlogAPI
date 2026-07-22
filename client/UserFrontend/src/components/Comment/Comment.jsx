@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 function Comment({ id }) {
     return(
         <div className="comment">
