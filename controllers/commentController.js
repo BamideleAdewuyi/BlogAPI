@@ -14,7 +14,7 @@ async function newCommentPost(req, res) {
 }
 
 async function commentByPostIdGet(req, res) {
-    const postId = req.params.postId;
+    const postId = Number(req.params.postId);
     const comments = await db.findCommentsByPostId({ postId });
     res.json(comments);
 }
