@@ -19,8 +19,15 @@ async function commentByPostIdGet(req, res) {
     res.json(comments);
 }
 
+async function commentByIdGet(req, res) {
+    const id = Number(req.params.id);
+    const comment = await db.findCommentById({ id });
+    res.json(comment);
+}
+
 module.exports = {
     allCommentsGet,
     newCommentPost,
     commentByPostIdGet,
+    commentByIdGet,
 }
