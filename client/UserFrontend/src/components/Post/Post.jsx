@@ -7,6 +7,7 @@ function Post() {
     const postId = params.postId;
     const [notFound, setNotFound] = useState(false);
     const [post, setPost] = useState();
+    const [comments, setComments] = useState();
     const [user, setUser] = useState();
     useEffect(() => {
         async function getPost() {
