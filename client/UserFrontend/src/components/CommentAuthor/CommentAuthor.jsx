@@ -12,12 +12,21 @@ function CommentAuthor({ authorId }) {
                 console.log(error);
             }
         }
+        getCommentAuthor();
     })
-    return(
-        <div className="comment">
-            <p>{commentAuthor.username}</p>
-        </div>
-    )
+    if (commentAuthor) {
+        return(
+            <div className="comment">
+                <p>{commentAuthor.username}</p>
+            </div>
+        )
+    } else {
+        return(
+            <div>
+                Loading
+            </div>
+        )
+    }
 }
 
 export default CommentAuthor
