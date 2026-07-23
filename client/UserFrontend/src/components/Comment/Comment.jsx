@@ -19,6 +19,7 @@ function Comment({ id }) {
         <div className="comment">
             <p>{comment.text}</p>
             <p>{comment.postedAt}</p>
+            <CommentAuthor authorId={comment.authorId}/>
         </div>
     )
 }
