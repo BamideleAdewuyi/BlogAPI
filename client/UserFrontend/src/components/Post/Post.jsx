@@ -63,9 +63,11 @@ function Post() {
                 <p>by {user.username}</p>
                 <h2>Comments</h2>
                 <div>
-                    {comments.map(({id}) => (
-                        <Comment key={id} id={id}/>
-                    ))}
+                    {comments.length != 0  ? 
+                        comments.map(({id}) => (
+                            <Comment key={id} id={id}/>
+                        )) : <p>No Comments</p>
+                    }
                 </div>
             </div>
         )
