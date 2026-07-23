@@ -19,7 +19,7 @@ function Comment({ id }) {
         return(
             <div className="comment">
                 <p>{comment.text}</p>
-                <p>{comment.postedAt}</p>
+                <p>{new Date(comment.postedAt.substring(0, 10)).toLocaleDateString('en-GB')}</p>
                 <CommentAuthor authorId={comment.authorId}/>
             </div>
         )
