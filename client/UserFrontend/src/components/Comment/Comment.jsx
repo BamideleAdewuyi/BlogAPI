@@ -1,9 +1,22 @@
 import { useEffect, useState } from "react";
 
 function Comment({ id }) {
+    const [comment, setComment] = useState();
+    useEffect( () => {
+        async function getComment() {
+            try {
+                const res = await fetch(`http://localhost:8080/comment/${id}`);
+                const json = await res.json();
+                setComment(json.comment);
+            } catch(error) {
+                console.log(error);
+            }
+        }
+    })
     return(
         <div className="comment">
-            
+            <p>{comment.text}</p>
+            <p>{comment.postedAt}</p>
         </div>
     )
 }
