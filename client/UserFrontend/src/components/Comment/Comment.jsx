@@ -12,7 +12,8 @@ function Comment({ id }) {
                 console.log(error);
             }
         }
-    })
+        getComment();
+    }, [])
     return(
         <div className="comment">
             <p>{comment.text}</p>
