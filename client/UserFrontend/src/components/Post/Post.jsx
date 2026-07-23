@@ -61,6 +61,7 @@ function Post() {
                 <h1>{post.title}</h1>
                 <p>{post.text}</p>
                 <p>by {user.username}</p>
+                <h2>Comments</h2>
                 <div>
                     {comments.map(({id}) => (
                         <Comment key={id} id={id}/>
