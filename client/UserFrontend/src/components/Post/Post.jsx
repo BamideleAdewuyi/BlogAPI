@@ -25,6 +25,19 @@ function Post() {
     }, [postId]);
 
     useEffect(() => {
+        async function getComments() {
+            try {
+                const res = await fetch(`http://localhost:8080/comment/onPost/${postId}`);
+                const json = await res.json();
+                setComments(json.comments);
+            } catch(error) {
+                console.log(error);
+            }
+        }
+        getComments();
+    }, [postId]);
+    
+    useEffect(() => {
         if (!post) return;
         async function getUser() {
             try {
@@ -42,12 +55,17 @@ function Post() {
         return(
             <h1>Post not found</h1>
         )
-    } else if (post && user) {
+    } else if (post && user && comments) {
         return(
             <div className="post">
                 <h1>{post.title}</h1>
                 <p>{post.text}</p>
                 <p>by {user.username}</p>
+                <div>
+                    {comments.map(({id}) => (
+                        <Comment key={id} id={id}/>
+                    ))}
+                </div>
             </div>
         )
     } else {
