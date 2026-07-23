@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import CommentAuthor from "../CommentAuthor/CommentAuthor";
 
 function Comment({ id }) {
     const [comment, setComment] = useState();
