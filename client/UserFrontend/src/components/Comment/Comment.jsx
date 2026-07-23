@@ -15,13 +15,21 @@ function Comment({ id }) {
         }
         getComment();
     }, [])
-    return(
-        <div className="comment">
-            <p>{comment.text}</p>
-            <p>{comment.postedAt}</p>
-            <CommentAuthor authorId={comment.authorId}/>
-        </div>
-    )
+    if (comment) {
+        return(
+            <div className="comment">
+                <p>{comment.text}</p>
+                <p>{comment.postedAt}</p>
+                <CommentAuthor authorId={comment.authorId}/>
+            </div>
+        )
+    } else {
+        return (
+            <div>
+                Loading
+            </div>
+        )
+    }
 }
 
 export default Comment
