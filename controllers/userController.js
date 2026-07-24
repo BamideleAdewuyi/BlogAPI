@@ -1,4 +1,12 @@
 const db = require("../db/queries");
+const validateUser = require("../validators/userValidator");
+const bcrypt = require("bcryptjs");
+
+function asyncHandler(fn) {
+  return function (req, res, next) {
+    Promise.resolve(fn(req, res, next)).catch(next);
+  };
+}
 
 async function userGet(req, res) {
     const userId = Number(req.params.userId);
@@ -6,12 +14,23 @@ async function userGet(req, res) {
     res.json({ user: user });
 }
 
-async function newUserPost(req, res) {
-    const username = req.body.username;
-    const password = req.body.password;
-    const user = await db.createNewUser({ username, password });
-    res.json({ user: user });
-}
+const newUserPost = [
+  validateUser,
+  asyncHandler(async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).render("signUp", {
+        errors: errors.array()
+      })
+    }
+    
+    const { username, password } = matchedData(req);
+    const hashedPassword = await bcrypt.hash(password, 10);
+    
+    await db.createNewUser({ username, password: hashedPassword });
+    res.redirect("/login");
+  })
+]
 
 async function userDelete(req, res) {
     const id = Number(req.body.id);
