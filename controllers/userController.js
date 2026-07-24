@@ -13,7 +13,14 @@ async function newUserPost(req, res) {
     res.json({ user: user });
 }
 
+async function userDelete(req, res) {
+    const id = req.body.id;
+    const deletedUser = await db.deleteUser({ id });
+    res.redirect("/");
+}
+
 module.exports = {
     userGet,
     newUserPost,
+    userDelete,
 }
