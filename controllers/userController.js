@@ -14,7 +14,7 @@ async function newUserPost(req, res) {
 }
 
 async function userDelete(req, res) {
-    const id = req.body.id;
+    const id = Number(req.body.id);
     const deletedUser = await db.deleteUser({ id });
     res.redirect("/");
 }
