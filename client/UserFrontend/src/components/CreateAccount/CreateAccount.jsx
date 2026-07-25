@@ -1,6 +1,10 @@
 import { useState } from "react"
 
 function CreateAccount() {
+    const [username, setUsername] = useState('');
+    const [password, setPassword] = useState('');
+    const [confirmPassword, setConfirmPassword] = useState('');
+    
     return(
         <div className="createAccountContainer">
             <form action="/createaccount" method="POST">
