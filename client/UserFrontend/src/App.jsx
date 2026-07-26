@@ -8,7 +8,7 @@ function App() {
     useEffect(() => {
         async function getPosts() {
             try {
-                const res = await fetch('http://localhost:8080/published');
+                const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/published`);
                 const json = await res.json();
                 setPosts(json.publishedPosts);
             } catch (error) {
