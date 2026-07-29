@@ -19,8 +19,11 @@ function CreateAccount() {
             body: JSON.stringify(userObj)
         }).then((res) => {
             if (res.status === 201) {
-                navigate("/login");
+                return res.json()
             }
+        }).then((data) => {
+            alert(data.msg);
+            navigate('/login')
         })
 
         } catch (error) {
