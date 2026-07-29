@@ -31,7 +31,7 @@ const newUserPost = [
     await db.createNewUser({ username, password: hashedPassword });
     return res.status(201).json({
       msg: "User created successfully"
-    }).send();
+    })
   })
 ]
 
