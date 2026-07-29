@@ -7,6 +7,13 @@ async function findUserById({ userId }) {
     return user;
 }
 
+async function findUserByUsername({ username }) {
+    const user = await prisma.user.findFirst({
+        where: { username: username },
+    });
+    return user;
+}
+
 async function findAllPosts() {
     const posts = await prisma.post.findMany();
     return posts;
@@ -113,6 +120,7 @@ async function findCommentById({ id }) {
 
 module.exports = {
     findUserById,
+    findUserByUsername,
     findAllPosts,
     findAllPublishedPosts,
     findAllComments,
