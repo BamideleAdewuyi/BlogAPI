@@ -20,7 +20,7 @@ const newUserPost = [
   asyncHandler(async (req, res) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.status(400).render("signUp", {
+      return res.status(400).json({
         errors: errors.array()
       })
     }
@@ -29,7 +29,9 @@ const newUserPost = [
     const hashedPassword = await bcrypt.hash(password, 10);
     
     await db.createNewUser({ username, password: hashedPassword });
-    res.redirect("/login");
+    res.status(201).json({
+      msg: "User created successfully"
+    }).send();
   })
 ]
 
