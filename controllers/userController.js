@@ -29,7 +29,7 @@ const newUserPost = [
     const hashedPassword = await bcrypt.hash(password, 10);
     
     await db.createNewUser({ username, password: hashedPassword });
-    res.status(201).json({
+    return res.status(201).json({
       msg: "User created successfully"
     }).send();
   })
