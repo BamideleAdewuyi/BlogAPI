@@ -20,7 +20,7 @@ function App() {
   return(
     <>
       <Navbar />
-      <Outlet context={[posts, setPosts]}/>
+      <Outlet context={{ posts, setPosts }}/>
     </>
   )
 }
