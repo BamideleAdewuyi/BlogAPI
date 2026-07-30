@@ -1,10 +1,13 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom";
+import Error from "../Error/Error";
 
 function CreateAccount() {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
+
+    const [errors, setErrors] = useState([]);
 
     const navigate = useNavigate();
 
@@ -19,11 +22,18 @@ function CreateAccount() {
             body: JSON.stringify(userObj)
         }).then((res) => {
             if (res.status === 201) {
-                return res.json()
+                return res.json();
+            }
+            if (res.status === 400) {
+                return res.json();
             }
         }).then((data) => {
-            alert(data.msg);
-            navigate('/login')
+            if (data.msg) {
+                alert(data.msg);
+                navigate('/login');
+            } else {
+                setErrors(data.errors.map((error) => error.msg));
+            }
         })
 
         } catch (error) {
@@ -42,6 +52,14 @@ function CreateAccount() {
                 <input value={confirmPassword} type="password" name="confirmPassword" id="confirmPassword" onChange={e => setConfirmPassword(e.target.value)} />
                 <button type="submit">Create Account</button>
             </form>
+            {errors.length > 0 && 
+            <>
+            <ul>
+                {errors.map((error, index) => (
+                        <li key={index}><Error error={error} /></li>
+                    ))}
+            </ul>
+            </> }
         </div>
     )
 }
