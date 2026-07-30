@@ -12,9 +12,9 @@ function LogIn() {
         <div className="logInContainer">
             <form action="/login" method="POST">
                 <label htmlFor="username">Username</label>
-                <input type="text" name="username" id="username" />
+                <input value={username} type="text" name="username" id="username" onChange={e => setUsername(e.target.value)} />
                 <label htmlFor="password">Password</label>
-                <input type="password" name="password" id="password" />
+                <input value={password} type="password" name="password" id="password" onChange={e => setPassword(e.target.value)} />
                 <button type="submit">Log In</button>
             </form>
         </div>
