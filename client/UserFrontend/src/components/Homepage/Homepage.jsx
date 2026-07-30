@@ -3,7 +3,7 @@ import { useOutletContext } from "react-router";
 import PostPreview from "../PostPreview/PostPreview";
 
 function Homepage() {
-    const [posts, setPosts] = useOutletContext();
+    const {posts, setPosts} = useOutletContext();
     return (
         <div>
             <h1>Bloggerman</h1>
