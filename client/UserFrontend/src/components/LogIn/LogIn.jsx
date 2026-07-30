@@ -5,6 +5,8 @@ import Error from "../Error/Error";
 function LogIn() {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
+
+    const navigate = useNavigate();
     
     return(
         <div className="logInContainer">
