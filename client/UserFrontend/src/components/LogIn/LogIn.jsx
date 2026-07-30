@@ -3,6 +3,9 @@ import { useNavigate } from "react-router-dom";
 import Error from "../Error/Error";
 
 function LogIn() {
+    const [username, setUsername] = useState('');
+    const [password, setPassword] = useState('');
+    
     return(
         <div className="logInContainer">
             <form action="/login" method="POST">
