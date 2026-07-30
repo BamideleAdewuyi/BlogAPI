@@ -5,6 +5,7 @@ import { Link, Outlet } from "react-router";
 
 function App() {
   const [posts, setPosts] = useState([]);
+  const [user, setUser] = useState();
     useEffect(() => {
         async function getPosts() {
             try {
@@ -20,7 +21,7 @@ function App() {
   return(
     <>
       <Navbar />
-      <Outlet context={{ posts, setPosts }}/>
+      <Outlet context={{ posts, setPosts, user, setUser }}/>
     </>
   )
 }
