@@ -2,6 +2,10 @@ const passport = require("passport");
 const LocalStrategy = require("passport-local").Strategy;
 const db = require("../db/queries");
 const bcrypt = require("bcryptjs");
+const passportJWT = require("passport-jwt");
+const { ClientBase } = require("pg");
+const JWTStrategy   = passportJWT.Strategy;
+const ExtractJWT = passportJWT.ExtractJwt;
 
 passport.use("user-local",
     new LocalStrategy(async (username, password, done) => {
@@ -23,6 +27,20 @@ passport.use("user-local",
         }
     })
 );
+
+passport.use(new JWTStrategy({
+        jwtFromRequest: ExtractJWT.fromAuthHeaderAsBearerToken(),
+        secretOrKey   : process.env.SECRET
+    },
+    async function (jwtPayload, cb) {
+        try {const userId = jwtPayload.id
+        const user = await db.findUserById({ userId });
+        cb(null, user);
+        } catch(err) {
+            return cb(err);
+        }
+    }
+));
 
 passport.serializeUser((user, done) => {
     done(null, user.id);
