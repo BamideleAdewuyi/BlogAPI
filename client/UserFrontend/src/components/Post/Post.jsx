@@ -1,6 +1,7 @@
 import { useParams } from "react-router";
 import { useEffect, useState } from "react";
 import Comment from "../Comment/Comment";
+import CommentOnPost from "../CommentOnPost/CommentOnPost";
 
 function Post() {
     let params = useParams();
