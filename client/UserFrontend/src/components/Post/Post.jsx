@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { useParams, Link, Outlet, useOutletContext } from "react-router";
 import { useEffect, useState } from "react";
 import Comment from "../Comment/Comment";
 import CommentOnPost from "../CommentOnPost/CommentOnPost";
@@ -9,7 +9,8 @@ function Post() {
     const [notFound, setNotFound] = useState(false);
     const [post, setPost] = useState();
     const [comments, setComments] = useState();
-    const [user, setUser] = useState();
+    const [author, setAuthor] = useState(null);
+    const {user, setUser} = useOutletContext();
     useEffect(() => {
         async function getPost() {
             setNotFound(false);
@@ -40,29 +41,34 @@ function Post() {
     
     useEffect(() => {
         if (!post) return;
-        async function getUser() {
+        async function getAuthor() {
             try {
                 const res = await fetch(`http://localhost:8080/user/${post.authorId}`);
                 const json = await res.json();
-                setUser(json.user);
+                setAuthor(json.user);
             } catch (error) {
                 console.log(error);
             }
         }
-        getUser();
+        getAuthor();
     }, [post]);
 
     if (notFound) {
         return(
             <h1>Post not found</h1>
         )
-    } else if (post && user && comments) {
+    } else if (post && author && comments) {
         return(
             <div className="post">
                 <h1>{post.title}</h1>
                 <p>{post.text}</p>
-                <p>by {user.username}</p>
+                <p>by {author.username}</p>
                 <h2>Comments</h2>
+                <div>
+                    {user ? 
+                        <CommentOnPost />
+                    :   <p><Link className="link" to="/login">Log in</Link> to post a comment</p>}
+                </div>
                 <div>
                     {comments.length != 0  ? 
                         comments.map(({id}) => (
