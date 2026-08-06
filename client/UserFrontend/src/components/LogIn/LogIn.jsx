@@ -1,15 +1,41 @@
-import { useState } from "react"
-import { useNavigate, useOutletContext } from "react-router";
+import { useState, useEffect } from "react"
+import { useNavigate, useOutletContext, useLocation } from "react-router";
 import Error from "../Error/Error";
 
 function LogIn() {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [errors, setErrors] = useState([]);
+    const [postId, setPostId] = useState(null);
 
     const {user, setUser} = useOutletContext();
 
     const navigate = useNavigate();
+    const location = useLocation();
+    
+    if (location.state != null) {
+        console.log(location.state)
+    }
+
+    // USE USEEFFECT
+    // if (location.state) {
+    //     const postId = Number(location.state.postId);
+    // } else {
+    //     const postId = null;
+    // }
+    useEffect(() => {
+        if (!location.state) return;
+        async function getPostId() {
+            try {
+                setPostId(location.state.postId);
+            } catch (error) {
+                console.log(error);
+            }
+        }
+        getPostId();
+    }, [location.state]);
+
+
 
     async function logIn(e) {
         e.preventDefault();
@@ -26,7 +52,7 @@ function LogIn() {
         if (res.ok && data.user) {
             setUser(data.user);
             localStorage.setItem("token", data.token);
-            navigate("/");
+            postId ? navigate(`/post/${postId}`) : navigate("/");
         } else {
             console.log("Login failed. Message: ", data.message);
             setErrors([data.message]);
