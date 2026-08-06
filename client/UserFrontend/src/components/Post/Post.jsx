@@ -67,7 +67,7 @@ function Post() {
                 <div>
                     {user ? 
                         <CommentOnPost />
-                    :   <p><Link className="link" to="/login">Log in</Link> to post a comment</p>}
+                    :   <p><Link state={{ postId: post.id }} className="link" to="/login">Log in</Link> to post a comment</p>}
                 </div>
                 <div>
                     {comments.length != 0  ? 
