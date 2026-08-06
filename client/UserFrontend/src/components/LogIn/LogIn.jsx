@@ -17,12 +17,6 @@ function LogIn() {
         console.log(location.state)
     }
 
-    // USE USEEFFECT
-    // if (location.state) {
-    //     const postId = Number(location.state.postId);
-    // } else {
-    //     const postId = null;
-    // }
     useEffect(() => {
         if (!location.state) return;
         async function getPostId() {
