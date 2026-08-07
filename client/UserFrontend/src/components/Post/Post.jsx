@@ -66,7 +66,7 @@ function Post() {
                 <h2>Comments</h2>
                 <div>
                     {user ? 
-                        <CommentOnPost />
+                        <CommentOnPost setComments={setComments} postId={Number(postId)} authorId={user.id}/>
                     :   <p><Link state={{ postId: post.id }} className="link" to="/login">Log in</Link> to post a comment</p>}
                 </div>
                 <div>
