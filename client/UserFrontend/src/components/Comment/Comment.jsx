@@ -23,6 +23,10 @@ function Comment({ id }) {
                 <p>{comment.text}</p>
                 <p>{new Date(comment.postedAt.substring(0, 10)).toLocaleDateString('en-GB')}</p>
                 <CommentAuthor authorId={comment.authorId}/>
+                {user && user.id == comment.authorId && 
+                <>
+                    <button type="button">Delete</button>
+                </>}
             </div>
         )
     } else {
