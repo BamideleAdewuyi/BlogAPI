@@ -4,6 +4,7 @@ import CommentAuthor from "../CommentAuthor/CommentAuthor";
 
 function Comment({ id }) {
     const [comment, setComment] = useState();
+    const {user, setUser} = useOutletContext();
     useEffect( () => {
         async function getComment() {
             try {
