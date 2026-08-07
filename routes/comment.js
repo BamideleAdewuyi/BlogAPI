@@ -6,5 +6,6 @@ commentRouter.get('/', commentController.allCommentsGet);
 commentRouter.get('/comment/onPost/:postId', commentController.commentByPostIdGet);
 commentRouter.get('/comment/:id', commentController.commentByIdGet);
 commentRouter.post("/comment/new", commentController.newCommentPost);
+commentRouter.delete("/comment/delete", commentController.commentDelete);
 
 module.exports = commentRouter;
