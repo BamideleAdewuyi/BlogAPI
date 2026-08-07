@@ -13,13 +13,26 @@ async function allCommentsGet(req, res) {
     res.json({ comments: comments });
 }
 
-async function newCommentPost(req, res) {
-    const text = req.body.text;
-    const authorId = req.body.authorId;
-    const postId = req.body.postId;
-    const comment = await db.createNewComment({ text, authorId, postId });
-    res.json(comment);
-}
+const newCommentPost = [
+    validateComment,
+    asyncHandler(async (req, res) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+          return res.status(400).json({
+            errors: errors.array()
+          })
+        }
+        
+        const { text } = matchedData(req);
+        const postId = req.body.postId;
+        const authorId = req.body.authorId;
+        const comment = await db.createNewComment({ text, authorId, postId });
+        return res.status(201).json({
+          msg: "Comment posted",
+          comment: comment,
+        })
+    })
+]
 
 async function commentByPostIdGet(req, res) {
     const postId = Number(req.params.postId);
