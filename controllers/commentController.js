@@ -2,6 +2,12 @@ const db = require("../db/queries");
 const { validationResult, matchedData } = require("express-validator");
 const validateComment = require("../validators/commentValidator");
 
+function asyncHandler(fn) {
+  return function (req, res, next) {
+    Promise.resolve(fn(req, res, next)).catch(next);
+  };
+}
+
 async function allCommentsGet(req, res) {
     const comments = await db.findAllComments();
     res.json({ comments: comments });
