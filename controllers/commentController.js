@@ -1,4 +1,6 @@
 const db = require("../db/queries");
+const { validationResult, matchedData } = require("express-validator");
+const validateComment = require("../validators/commentValidator");
 
 async function allCommentsGet(req, res) {
     const comments = await db.findAllComments();
