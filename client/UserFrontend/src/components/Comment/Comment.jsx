@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useOutletContext } from "react-router";
 import CommentAuthor from "../CommentAuthor/CommentAuthor";
 
 function Comment({ id }) {
