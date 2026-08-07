@@ -13,7 +13,7 @@ function CommentAuthor({ authorId }) {
             }
         }
         getCommentAuthor();
-    })
+    }, [authorId])
     if (commentAuthor) {
         return(
             <div className="comment">
