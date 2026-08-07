@@ -40,7 +40,7 @@ function Post() {
     }, [postId]);
     
     useEffect(() => {
-        if (!post) return;
+        if (!post || !post.authorId) return;
         async function getAuthor() {
             try {
                 const res = await fetch(`http://localhost:8080/user/${post.authorId}`);
@@ -51,7 +51,7 @@ function Post() {
             }
         }
         getAuthor();
-    }, [post]);
+    }, [post?.authorId]);
 
     if (notFound) {
         return(
