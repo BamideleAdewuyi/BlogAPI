@@ -49,6 +49,7 @@ async function commentByIdGet(req, res) {
 async function commentDelete(req, res) {
   const commentId = Number(req.body.commentId);
   await db.deleteComment({ commentId });
+  return res.status(200).json({msg: "Comment deleted"});
 }
 
 module.exports = {
