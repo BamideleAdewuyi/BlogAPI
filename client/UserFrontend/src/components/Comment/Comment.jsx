@@ -3,7 +3,7 @@ import { useOutletContext } from "react-router";
 import CommentAuthor from "../CommentAuthor/CommentAuthor";
 import Error from "../Error/Error";
 
-function Comment({ id }) {
+function Comment({ id, getComments, setComments, postId }) {
     const [comment, setComment] = useState();
     const {user, setUser} = useOutletContext();
     const [errors, setErrors] = useState([]);
