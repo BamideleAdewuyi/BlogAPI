@@ -71,8 +71,14 @@ function Post() {
                 </div>
                 <div>
                     {comments.length != 0  ? 
-                        comments.map(({id}) => (
-                            <Comment key={id} id={id}/>
+                        comments.map(({id, authorId}) => (
+                            <>
+                                <Comment key={id} id={id}/>
+                                {user && user.id == authorId && 
+                                <>
+                                    <button>Delete</button>
+                                </>}
+                            </>
                         )) : <p>No Comments</p>
                     }
                 </div>
