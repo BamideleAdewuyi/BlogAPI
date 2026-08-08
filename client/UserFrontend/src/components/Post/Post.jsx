@@ -2,6 +2,7 @@ import { useParams, Link, Outlet, useOutletContext } from "react-router";
 import { useEffect, useState } from "react";
 import Comment from "../Comment/Comment";
 import CommentOnPost from "../CommentOnPost/CommentOnPost";
+import Error from "../Error/Error";
 
 function Post() {
     let params = useParams();
@@ -10,6 +11,7 @@ function Post() {
     const [post, setPost] = useState();
     const [comments, setComments] = useState();
     const [author, setAuthor] = useState(null);
+    const [errors, setErrors] = useState([]);
     const {user, setUser} = useOutletContext();
     useEffect(() => {
         async function getPost() {
@@ -38,6 +40,32 @@ function Post() {
         }
         getComments();
     }, [postId]);
+
+    async function deleteComment(e, commentId) {
+        e.preventDefault();
+        const deleteObj = { commentId };
+        try {
+            const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/comment/delete`, {
+            method: "DELETE",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(deleteObj)
+        })
+        if (!res.ok) {
+            throw new Error(`HTTP error! status: ${res.status}`);
+        }
+        const data = await res.json();
+        if (data.msg) {
+            console.log(data.msg)
+            setComments((previousComments) => {
+                return previousComments.filter((comment) => Number(comment.id) != Number(commentId));
+            })
+        } else if (data.errors) {
+            setErrors(data.errors.map((error) => error.msg));
+        }
+        } catch (error) {
+            console.error(`Failed to delete comment: ${error}`);
+        }
+    }
     
     useEffect(() => {
         if (!post || !post.authorId) return;
