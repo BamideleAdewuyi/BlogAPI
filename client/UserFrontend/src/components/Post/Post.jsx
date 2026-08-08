@@ -28,8 +28,7 @@ function Post() {
         getPost();
     }, [postId]);
 
-    useEffect(() => {
-        async function getComments() {
+    async function getComments() {
             try {
                 const res = await fetch(`http://localhost:8080/comment/onPost/${postId}`);
                 const json = await res.json();
@@ -38,12 +37,14 @@ function Post() {
                 console.log(error);
             }
         }
+    
+    useEffect(() => {
         getComments();
     }, [postId]);
 
     async function deleteComment(e, commentId) {
         e.preventDefault();
-        const deleteObj = { commentId };
+        const deleteObj = { commentId: Number(commentId) };
         try {
             const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/comment/delete`, {
             method: "DELETE",
@@ -56,9 +57,7 @@ function Post() {
         const data = await res.json();
         if (data.msg) {
             console.log(data.msg)
-            setComments((previousComments) => {
-                return previousComments.filter((comment) => Number(comment.id) != Number(commentId));
-            })
+            await getComments();
         } else if (data.errors) {
             setErrors(data.errors.map((error) => error.msg));
         }
@@ -94,19 +93,27 @@ function Post() {
                 <h2>Comments</h2>
                 <div>
                     {user ? 
-                        <CommentOnPost setComments={setComments} postId={Number(postId)} authorId={user.id}/>
-                    :   <p><Link state={{ postId: post.id }} className="link" to="/login">Log in</Link> to post a comment</p>}
+                        <CommentOnPost key={postId} setComments={setComments} postId={Number(postId)} authorId={user.id}/>
+                    :   <p key={postId}><Link state={{ postId: post.id }} className="link" to="/login">Log in</Link> to post a comment</p>}
                 </div>
                 <div>
                     {comments.length != 0  ? 
                         comments.map(({id, authorId}) => (
-                            <>
+                            <div key={id}>
                                 <Comment key={id} id={id}/>
                                 {user && user.id == authorId && 
                                 <>
-                                    <button>Delete</button>
+                                    <button key={id} onClick={(e) => deleteComment(e, id)} type="button">Delete</button>
                                 </>}
-                            </>
+                                {errors.length > 0 && 
+                                    <>
+                                    <ul>
+                                        {errors.map((error, index) => (
+                                                <li key={index}><Error error={error} /></li>
+                                            ))}
+                                    </ul>
+                                </> }
+                            </div>
                         )) : <p>No Comments</p>
                     }
                 </div>
