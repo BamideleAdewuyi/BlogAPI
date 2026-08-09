@@ -7,7 +7,7 @@ const { ClientBase } = require("pg");
 const JWTStrategy   = passportJWT.Strategy;
 const ExtractJWT = passportJWT.ExtractJwt;
 
-adminPassport.use("user-local",
+adminPassport.use("admin-local",
     new LocalStrategy(async (username, password, done) => {
         try {
             const user = await db.findUserByUsername({ username });
