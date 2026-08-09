@@ -16,6 +16,10 @@ passport.use("user-local",
                 return done(null, false, { message: "Username not found" });
             }
 
+            if (user.admin) {
+                return done(null, false, { message: "Admins cannot login here"})
+            }
+
             const match = await bcrypt.compare(password, user.password);
             if (!match) {
                 return done(null, false, { message: "Incorrect password" });
