@@ -1,5 +1,6 @@
 require("dotenv/config");
 const prisma = require("../lib/prisma.js");
+const bcrypt = require("bcryptjs");
 
 async function main() {
   const admin = await prisma.user.upsert({
