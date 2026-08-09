@@ -5,6 +5,8 @@ const cors = require('cors');
 const app = express();
 
 require('dotenv/config');
+require('./passport/adminPassport.js');
+require('./passport/passport.js')
 const passport = require("passport");
 const session = require("express-session");
 const secret = process.env.SECRET;
