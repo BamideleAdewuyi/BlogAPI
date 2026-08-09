@@ -35,7 +35,7 @@ function LogIn() {
         e.preventDefault();
         const logInObj = { username, password };
         try {
-            const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/login`, {
+            const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/admin/login`, {
             method: "POST",
             headers: { "content-type": "application/json" },
             body: JSON.stringify(logInObj)
