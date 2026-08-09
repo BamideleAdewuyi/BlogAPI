@@ -3,7 +3,6 @@ const postRouter = require("./post")
 const commentRouter = require("./comment")
 const userRouter = require("./user");
 const router = Router();
-const passport = require("../passport/passport").passport;
 const authRouter = require("./auth");
 const adminAuthRouter = require("./adminAuth");
 
