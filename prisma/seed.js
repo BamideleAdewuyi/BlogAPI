@@ -8,7 +8,7 @@ async function main() {
     update: {},
     create: {
       username: "admin",
-      password: process.env.ADMINPASSWORD,
+      password: await bcrypt.hash(process.env.ADMINPASSWORD, 10),
       admin: true,
     },
   });
