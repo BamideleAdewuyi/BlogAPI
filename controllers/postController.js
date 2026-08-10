@@ -10,6 +10,11 @@ async function allPublishedPostsGet(req, res) {
     res.json({ publishedPosts: publishedPosts });
 }
 
+async function allUnpublishedPostsGet(req, res) {
+    const unpublishedPosts = await db.findAllUnpublishedPosts();
+    res.json({ unpublishedPosts: unpublishedPosts });
+}
+
 async function postByIdGet(req, res) {
     const postId = Number(req.params.postId);
     const post = await db.findPostById({ postId });
@@ -34,6 +39,7 @@ async function deletePost(req, res) {
 module.exports = {
     allPostsGet,
     allPublishedPostsGet,
+    allUnpublishedPostsGet,
     newPostPost,
     deletePost,
     postByIdGet,
