@@ -1,6 +1,7 @@
 const { Router } = require("express");
 const postController = require("../controllers/postController");
 const postRouter = Router();
+const checkToken = require('./checkToken');
 
 postRouter.get('/', postController.allPostsGet);
 postRouter.get('/published', postController.allPublishedPostsGet);
