@@ -2,7 +2,7 @@ import { Link, useOutletContext } from "react-router"
 
 function UnpublishedPosts() {
     const {user, setUser} = useOutletContext();
-    const {posts, setPosts} = useOutletContext();
+    const {unpublishedPosts, setUnpublishedPosts} = useOutletContext();
 
     if (!user) {
         return(
@@ -10,7 +10,14 @@ function UnpublishedPosts() {
         )
     } else {
         return(
+        <>
         <h1>Unpublished Posts</h1>
+        <div>
+                {unpublishedPosts.map(({id, title, text}) => (
+                    <PostPreview key={id} title={title} previewText={text} id={id} />
+                ))}
+        </div>
+        </>
     )
     }
 }
