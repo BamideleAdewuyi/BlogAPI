@@ -5,19 +5,34 @@ import { Link, Outlet } from "react-router";
 
 function App() {
   const [posts, setPosts] = useState([]);
+  const [unpublishedPosts, setUnpublishedPosts] = useState([]);
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+
   useEffect(() => {
     async function getPosts() {
-        try {
-            const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/published`, );
-            const json = await res.json();
-            setPosts(json.publishedPosts);
-        } catch (error) {
-            console.log(error);
-        }
+      try {
+          const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/published`, );
+          const json = await res.json();
+          setPosts(json.publishedPosts);
+      } catch (error) {
+          console.log(error);
+      }
     }
     getPosts();
+  }, []);
+
+  useEffect(() => {
+    async function getUnpublishedPosts() {
+      try {
+          const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/unpublished`, );
+          const json = await res.json();
+          setUnpublishedPosts(json.unpublishedPosts);
+      } catch (error) {
+          console.log(error);
+      }
+    }
+    getUnpublishedPosts();
   }, []);
 
   useEffect(() => {
@@ -55,7 +70,7 @@ function App() {
     return(
       <>
         <Navbar user={user} setUser={setUser}/>
-        <Outlet context={{ posts, setPosts, user, setUser }}/>
+        <Outlet context={{ posts, setPosts, user, setUser, unpublishedPosts, setUnpublishedPosts }}/>
       </>
     )
   } else {
