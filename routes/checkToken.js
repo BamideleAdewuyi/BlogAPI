@@ -13,4 +13,4 @@ const checkToken = (req, res, next) => {
     }
 }
 
-export default checkToken
+module.exports = checkToken
