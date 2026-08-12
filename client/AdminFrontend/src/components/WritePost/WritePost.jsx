@@ -1,4 +1,5 @@
-import { useOutletContext, useState } from "react";
+import { useState } from "react";
+import { useOutletContext } from "react-router";
 
 function WritePost() {
 
