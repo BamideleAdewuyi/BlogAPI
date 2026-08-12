@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useOutletContext } from "react-router";
 
 function WritePost() {
-
+const {user, setUser} = useOutletContext();
 
     return(
         <>
