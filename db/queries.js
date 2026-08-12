@@ -56,6 +56,14 @@ async function createNewPost({ authorId, title, text }) {
     return post;
 }
 
+async function publishPost({ postId }) {
+    const post = prisma.post.update({
+        where: { id: postId },
+        data: { published: true },
+    });
+    return post;
+}
+
 async function deletePost({ postId }) {
     const deletedPost = await prisma.post.delete({
         where: {
@@ -135,6 +143,7 @@ module.exports = {
     findCommentsByPostId,
     findCommentById,
     createNewPost,
+    publishPost,
     createNewUser,
     deleteUser,
     createNewComment,
