@@ -24,9 +24,8 @@ async function postByIdGet(req, res) {
 async function newPostPost(req, res) {
     const title = req.body.title;
     const text = req.body.text;
-    const published = req.body.published;
     const authorId = req.body.authorId;
-    const post = await db.createNewPost({ authorId, title, text, published });
+    const post = await db.createNewPost({ authorId, title, text });
     res.json(post);
 }
 
