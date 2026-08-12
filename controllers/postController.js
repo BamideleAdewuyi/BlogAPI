@@ -24,13 +24,13 @@ async function postByIdGet(req, res) {
 async function newPostPost(req, res) {
     const title = req.body.title;
     const text = req.body.text;
-    const authorId = req.body.authorId;
+    const authorId = Number(req.body.authorId);
     const post = await db.createNewPost({ authorId, title, text });
     res.json(post);
 }
 
 async function publishPostPost(req, res) {
-    const postId = req.body.postId;
+    const postId = Number(req.body.postId);
     const post = await db.publishPost({ postId });
     return res.status(201).json({
       msg: "Post published"
