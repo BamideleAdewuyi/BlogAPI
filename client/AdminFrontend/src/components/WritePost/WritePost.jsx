@@ -2,8 +2,10 @@ import { useState } from "react";
 import { useOutletContext } from "react-router";
 
 function WritePost() {
-const {user, setUser} = useOutletContext();
-
+    const {user, setUser} = useOutletContext();
+    const [title, setTitle] = useState('');
+    const [text, setText] = useState('');
+    
     return(
         <>
             <h1>Write a new post</h1>
