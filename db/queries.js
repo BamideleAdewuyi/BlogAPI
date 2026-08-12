@@ -44,13 +44,13 @@ async function findPostById({ postId }) {
     return post;
 }
 
-async function createNewPost({ authorId, title, text, published }) {
+async function createNewPost({ authorId, title, text }) {
     const post = await prisma.post.create({
         data: {
             title: title,
             text: text,
             authorId: authorId,
-            published: published
+            published: false
         }
     });
     return post;
