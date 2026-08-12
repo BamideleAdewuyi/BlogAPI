@@ -1,6 +1,7 @@
-import { useContext, useState } from "react";
+import { useOutletContext, useState } from "react";
 
 function WritePost() {
+
 
     return(
         <>
