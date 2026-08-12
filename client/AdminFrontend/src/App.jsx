@@ -23,19 +23,6 @@ function App() {
   }, []);
 
   useEffect(() => {
-    async function getUnpublishedPosts() {
-      try {
-          const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/unpublished`, );
-          const json = await res.json();
-          setUnpublishedPosts(json.unpublishedPosts);
-      } catch (error) {
-          console.log(error);
-      }
-    }
-    getUnpublishedPosts();
-  }, []);
-
-  useEffect(() => {
     async function getToken() {
       try {
         const token = localStorage.getItem("token");
@@ -50,6 +37,16 @@ function App() {
           if (res.ok) {
             setUser(data);
             setIsLoading(false);
+            try {
+                const unpublishedRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/unpublished`, {
+                  method: "GET",
+                  headers: { "Authorization": `Bearer ${token}` },
+                });
+                const json = await unpublishedRes.json();
+                setUnpublishedPosts(json.unpublishedPosts);
+            } catch (error) {
+                console.log(error);
+            }
           } else {
             setUser(null);
             setIsLoading(false);
