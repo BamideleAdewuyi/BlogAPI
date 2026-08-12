@@ -4,6 +4,7 @@ import Homepage from '../Homepage/Homepage'
 import LogIn from '../LogIn/LogIn'
 import Post from '../Post/Post'
 import UnpublishedPosts from '../UnpublishedPosts/UnpublishedPosts'
+import WritePost from '../WritePost/WritePost'
 
 const router = createBrowserRouter([
   {
