@@ -29,6 +29,14 @@ async function newPostPost(req, res) {
     res.json(post);
 }
 
+async function publishPostPost(req, res) {
+    const postId = req.body.postId;
+    const post = await db.publishPost({ postId });
+    return res.status(201).json({
+      msg: "Post published"
+    })
+}
+
 async function deletePost(req, res) {
     const postId = req.body.postId;
     const deletedPost = await db.deletePost({ postId });
@@ -40,6 +48,7 @@ module.exports = {
     allPublishedPostsGet,
     allUnpublishedPostsGet,
     newPostPost,
+    publishPostPost,
     deletePost,
     postByIdGet,
 }
