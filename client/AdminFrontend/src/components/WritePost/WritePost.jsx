@@ -1,4 +1,7 @@
+import { useContext, useState } from "react";
+
 function WritePost() {
+
     return(
         <>
             <h1>Write a new post</h1>
