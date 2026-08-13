@@ -1,4 +1,5 @@
-import { Link, useOutletContext } from "react-router"
+import { Link, useOutletContext } from "react-router";
+import PostPreview from "../PostPreview/PostPreview";
 
 function UnpublishedPosts() {
     const {user, setUser} = useOutletContext();
