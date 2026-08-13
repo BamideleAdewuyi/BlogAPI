@@ -1,4 +1,12 @@
 const db = require("../db/queries");
+const validatePost = require("../validators/postValidator");
+const { validationResult, matchedData } = require("express-validator");
+
+function asyncHandler(fn) {
+  return function (req, res, next) {
+    Promise.resolve(fn(req, res, next)).catch(next);
+  };
+}
 
 async function allPostsGet(req, res) {
     const posts = await db.findAllPosts();
@@ -21,13 +29,25 @@ async function postByIdGet(req, res) {
     res.json({ post: post });
 }
 
-async function newPostPost(req, res) {
-    const title = req.body.title;
-    const text = req.body.text;
-    const authorId = Number(req.body.authorId);
-    const post = await db.createNewPost({ authorId, title, text });
-    res.json(post);
-}
+const newPostPost = [
+    validatePost,
+    asyncHandler(async (req, res) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+          return res.status(400).json({
+            errors: errors.array()
+          })
+        }
+        
+        const { title, text } = matchedData(req);
+        const authorId = Number(req.body.authorId);
+        const post = await db.createNewPost({ authorId, title, text });
+        return res.status(201).json({
+          msg: "Post created",
+          post: post,
+        })
+    })
+]
 
 async function publishPostPost(req, res) {
     const postId = Number(req.body.postId);
