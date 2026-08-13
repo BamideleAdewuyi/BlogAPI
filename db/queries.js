@@ -39,7 +39,17 @@ async function findPostById({ postId }) {
             id: postId,
             published: true
         }
-    })
+    });
+
+    return post;
+}
+
+async function findPostByTitle({ title }) {
+    const post = await prisma.post.findFirst({
+        where: {
+            title: title,
+        }
+    });
 
     return post;
 }
@@ -98,7 +108,7 @@ async function createNewComment({ text, authorId, postId }) {
             authorId: authorId,
             postId: postId,
         }
-    })
+    });
     return comment;
 }
 
@@ -107,12 +117,12 @@ async function deleteComment({ commentId }) {
         where: {
             id: commentId,
         }
-    })
+    });
 }
 
 async function findAllComments() {
     const comments = await prisma.comment.findMany();
-    return comments
+    return comments;
 }
 
 async function findCommentsByPostId({ postId }) {
@@ -129,7 +139,7 @@ async function findCommentById({ id }) {
         where: {
             id: id
         }
-    })
+    });
     return comment;
 }
 
@@ -150,4 +160,5 @@ module.exports = {
     deletePost,
     deleteComment,
     findPostById,
+    findPostByTitle,
 }
