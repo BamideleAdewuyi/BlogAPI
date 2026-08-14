@@ -44,6 +44,17 @@ async function findPostById({ postId }) {
     return post;
 }
 
+async function findDraftById({ postId }) {
+    const draft = await prisma.post.findFirst({
+        where: {
+            id: postId,
+            published: false,
+        }
+    });
+
+    return draft;
+}
+
 async function findPostByTitle({ title }) {
     const post = await prisma.post.findFirst({
         where: {
@@ -160,5 +171,6 @@ module.exports = {
     deletePost,
     deleteComment,
     findPostById,
+    findDraftById,
     findPostByTitle,
 }
