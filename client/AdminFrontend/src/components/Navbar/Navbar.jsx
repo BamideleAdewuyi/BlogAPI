@@ -11,7 +11,7 @@ function Navbar({ user, setUser }) {
                     setUser(null);
                     localStorage.removeItem("token");
                     }}>Log Out</Link>
-                <Link className="link" to="/unpublishedPosts">Unpublished Posts</Link>
+                <Link className="link" to="/unpublishedPosts">Drafts</Link>
                 <Link className="link" to="/writepost">Write New Post</Link>
                  </> : 
                  <>
