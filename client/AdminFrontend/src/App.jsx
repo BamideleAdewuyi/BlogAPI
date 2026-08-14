@@ -5,7 +5,7 @@ import { Link, Outlet } from "react-router";
 
 function App() {
   const [posts, setPosts] = useState([]);
-  const [unpublishedPosts, setUnpublishedPosts] = useState([]);
+  const [drafts, setDrafts] = useState([]);
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -27,7 +27,7 @@ function App() {
       try {
         const token = localStorage.getItem("token");
         if (token) {
-          const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/validate`, {
+            const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/validate`, {
             method: "POST",
             headers: { "Authorization": `Bearer ${token}` },
           })
@@ -38,12 +38,12 @@ function App() {
             setUser(data);
             setIsLoading(false);
             try {
-                const unpublishedRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/unpublished`, {
+                  const draftsRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/drafts`, {
                   method: "GET",
                   headers: { "Authorization": `Bearer ${token}` },
                 });
-                const json = await unpublishedRes.json();
-                setUnpublishedPosts(json.unpublishedPosts);
+                const json = await draftsRes.json();
+                setDrafts(json.drafts);
             } catch (error) {
                 console.log(error);
             }
@@ -67,7 +67,7 @@ function App() {
     return(
       <>
         <Navbar user={user} setUser={setUser}/>
-        <Outlet context={{ posts, setPosts, user, setUser, unpublishedPosts, setUnpublishedPosts }}/>
+        <Outlet context={{ posts, setPosts, user, setUser, drafts, setDrafts }}/>
       </>
     )
   } else {
