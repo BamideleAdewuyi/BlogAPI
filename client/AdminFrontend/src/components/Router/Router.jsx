@@ -14,6 +14,7 @@ const router = createBrowserRouter([
         {path: "/", element: <Homepage />},
         {path: "/login", element: <LogIn />},
         {path: "/post/:postId", element: <Post />},
+        {path: "/draft/:draftId", element: <Post />},
         {path: "/drafts", element: <Drafts />},
         {path: "/writepost", element: <WritePost />}
     ]
