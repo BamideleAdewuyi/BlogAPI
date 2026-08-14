@@ -3,7 +3,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router'
 import Homepage from '../Homepage/Homepage'
 import LogIn from '../LogIn/LogIn'
 import Post from '../Post/Post'
-import UnpublishedPosts from '../UnpublishedPosts/UnpublishedPosts'
+import Drafts from '../Drafts/Drafts'
 import WritePost from '../WritePost/WritePost'
 
 const router = createBrowserRouter([
@@ -14,7 +14,7 @@ const router = createBrowserRouter([
         {path: "/", element: <Homepage />},
         {path: "/login", element: <LogIn />},
         {path: "/post/:postId", element: <Post />},
-        {path: "/drafts", element: <UnpublishedPosts />},
+        {path: "/drafts", element: <Drafts />},
         {path: "/writepost", element: <WritePost />}
     ]
   }
