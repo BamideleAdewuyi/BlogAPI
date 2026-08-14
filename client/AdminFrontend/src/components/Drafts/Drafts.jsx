@@ -1,5 +1,5 @@
 import { Link, useOutletContext } from "react-router";
-import PostPreview from "../PostPreview/PostPreview";
+import DraftPreview from "../DraftPreview/DraftPreview";
 
 function Drafts() {
     const {user, setUser} = useOutletContext();
@@ -15,7 +15,7 @@ function Drafts() {
         <h1>Drafts</h1>
         <div>
                 {drafts.map(({id, title, text}) => (
-                    <PostPreview key={id} title={title} previewText={text} id={id} />
+                    <DraftPreview key={id} title={title} previewText={text} id={id} />
                 ))}
         </div>
         </>
