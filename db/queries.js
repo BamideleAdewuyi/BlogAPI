@@ -26,11 +26,11 @@ async function findAllPublishedPosts() {
     return publishedPosts;
 }
 
-async function findAllUnpublishedPosts() {
-    const unpublishedPosts = await prisma.post.findMany({
+async function findAllDrafts() {
+    const drafts = await prisma.post.findMany({
         where: { published: false }
     });
-    return unpublishedPosts;
+    return drafts;
 }
 
 async function findPostById({ postId }) {
@@ -159,7 +159,7 @@ module.exports = {
     findUserByUsername,
     findAllPosts,
     findAllPublishedPosts,
-    findAllUnpublishedPosts,
+    findAllDrafts,
     findAllComments,
     findCommentsByPostId,
     findCommentById,
