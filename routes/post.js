@@ -7,6 +7,7 @@ postRouter.get('/', postController.allPostsGet);
 postRouter.get('/published', postController.allPublishedPostsGet);
 postRouter.get('/drafts', checkToken, postController.allDraftsGet);
 postRouter.get('/post/:postId', postController.postByIdGet);
+postRouter.get('/draft/:postId', checkToken, postController.draftByIdGet);
 postRouter.post('/post/new', checkToken, postController.newPostPost);
 postRouter.post('/post/publish', checkToken, postController.publishPostPost);
 postRouter.delete('/post/delete', postController.deletePost);
