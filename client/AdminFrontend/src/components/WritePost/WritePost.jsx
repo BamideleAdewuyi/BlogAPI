@@ -9,33 +9,42 @@ function WritePost() {
     const [text, setText] = useState('');
     const [errors, setErrors] = useState([]);
 
+    const navigate = useNavigate();
     const authorId = user.id;
-
+    
     async function createPost(e, authorId, title, text) {
         e.preventDefault();
-        const postObj = { authorId, title, text };
-
         try {
-            const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/new`, {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify(postObj)
-        }).then((res) => {
-            return res.json();
-        }).then((data) => {
-            console.log(data);
-            if (data.msg) {
-                console.log(data.msg);
-                navigate('/');
+            const token = localStorage.getItem("token");
+            if (token) {
+                const postObj = { authorId, title, text };
+                const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/validate`, {
+                method: "POST",
+                headers: { "Authorization": `Bearer ${token}` },
+                })
+                if (res.ok) {
+                    const postRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/new`, {
+                    method: "POST",
+                    headers: { "Authorization": `Bearer ${token}`,  "content-type": "application/json", },
+                    body: JSON.stringify(postObj),
+                    })
+                    const data = await postRes.json();
+                    if (data.msg) {
+                            console.log(data.msg);
+                            navigate('/');
+                    } else {
+                        setErrors(data.errors.map((error) => error.msg));
+                    }
+                }
             } else {
-                setErrors(data.errors.map((error) => error.msg));
+                console.log("Not authorised");
             }
-        })
 
         } catch (error) {
             console.log(error);
         }
-    };
+    }
+    
 
     return(
         <>
@@ -45,7 +54,7 @@ function WritePost() {
                 <input value={title} type="text" name="title" id="title" onChange={e => setTitle(e.target.value)}/>
                 <label htmlFor="text">Write post here</label>
                 <input value={text} type="text" name="text" id="text" onChange={e => setText(e.target.value)} />
-                <button type="button">Save for later</button>
+                <button type="button" onClick={(e) => createPost(e, authorId, title, text)}>Save draft</button>
                 <button type="submit">Publish</button>
             </form>
         </>
