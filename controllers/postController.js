@@ -29,6 +29,12 @@ async function postByIdGet(req, res) {
     res.json({ post: post });
 }
 
+async function draftByIdGet(req, res) {
+  const postId = Number(req.params.postId);
+  const draft = await db.findDraftById({ postId });
+  res.json({ draft: draft });
+}
+
 const newPostPost = [
     validatePost,
     asyncHandler(async (req, res) => {
@@ -71,4 +77,5 @@ module.exports = {
     publishPostPost,
     deletePost,
     postByIdGet,
+    draftByIdGet,
 }
