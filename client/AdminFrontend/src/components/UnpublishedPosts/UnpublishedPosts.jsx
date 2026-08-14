@@ -3,7 +3,7 @@ import PostPreview from "../PostPreview/PostPreview";
 
 function UnpublishedPosts() {
     const {user, setUser} = useOutletContext();
-    const {unpublishedPosts, setUnpublishedPosts} = useOutletContext();
+    const {drafts, setDrafts} = useOutletContext();
 
     if (!user) {
         return(
@@ -12,9 +12,9 @@ function UnpublishedPosts() {
     } else {
         return(
         <>
-        <h1>Unpublished Posts</h1>
+        <h1>Drafts</h1>
         <div>
-                {unpublishedPosts.map(({id, title, text}) => (
+                {drafts.map(({id, title, text}) => (
                     <PostPreview key={id} title={title} previewText={text} id={id} />
                 ))}
         </div>
