@@ -18,9 +18,9 @@ async function allPublishedPostsGet(req, res) {
     res.json({ publishedPosts: publishedPosts });
 }
 
-async function allUnpublishedPostsGet(req, res) {
-    const unpublishedPosts = await db.findAllUnpublishedPosts();
-    res.json({ unpublishedPosts: unpublishedPosts });
+async function allDraftsGet(req, res) {
+    const drafts = await db.findAllDrafts();
+    res.json({ drafts: drafts });
 }
 
 async function postByIdGet(req, res) {
@@ -66,7 +66,7 @@ async function deletePost(req, res) {
 module.exports = {
     allPostsGet,
     allPublishedPostsGet,
-    allUnpublishedPostsGet,
+    allDraftsGet,
     newPostPost,
     publishPostPost,
     deletePost,
