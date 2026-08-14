@@ -5,7 +5,7 @@ const checkToken = require('./checkToken');
 
 postRouter.get('/', postController.allPostsGet);
 postRouter.get('/published', postController.allPublishedPostsGet);
-postRouter.get('/unpublished', checkToken, postController.allUnpublishedPostsGet);
+postRouter.get('/drafts', checkToken, postController.allDraftsGet);
 postRouter.get('/post/:postId', postController.postByIdGet);
 postRouter.post('/post/new', checkToken, postController.newPostPost);
 postRouter.post('/post/publish', checkToken, postController.publishPostPost);
