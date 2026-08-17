@@ -5,6 +5,7 @@ import LogIn from '../LogIn/LogIn'
 import Post from '../Post/Post'
 import Drafts from '../Drafts/Drafts'
 import WritePost from '../WritePost/WritePost'
+import Draft from '../Draft/Draft'
 
 const router = createBrowserRouter([
   {
@@ -14,7 +15,7 @@ const router = createBrowserRouter([
         {path: "/", element: <Homepage />},
         {path: "/login", element: <LogIn />},
         {path: "/post/:postId", element: <Post />},
-        {path: "/draft/:draftId", element: <Post />},
+        {path: "/draft/:draftId", element: <Draft />},
         {path: "/drafts", element: <Drafts />},
         {path: "/writepost", element: <WritePost />}
     ]
