@@ -1,6 +1,5 @@
 import { useParams, Link, Outlet, useOutletContext } from "react-router";
 import { useEffect, useState } from "react";
-import Error from "../Error/Error";
 
 function Draft() {
     let params = useParams();
