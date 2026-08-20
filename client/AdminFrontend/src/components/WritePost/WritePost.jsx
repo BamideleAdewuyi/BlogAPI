@@ -47,6 +47,10 @@ function WritePost() {
             console.log(error);
         }
     }
+
+    async function publishPost(e, id) {
+        e.preventDefault();
+    }
     
 
     return(
