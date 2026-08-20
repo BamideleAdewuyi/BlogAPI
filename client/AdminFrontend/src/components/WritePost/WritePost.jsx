@@ -17,27 +17,20 @@ function WritePost() {
         try {
             const token = localStorage.getItem("token");
             if (token) {
-                const postObj = { authorId, title, text };
-                const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/validate`, {
+                const postRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/new`, {
                 method: "POST",
-                headers: { "Authorization": `Bearer ${token}` },
+                headers: { "Authorization": `Bearer ${token}`,  "content-type": "application/json", },
+                body: JSON.stringify({authorId, title, text}),
                 })
-                if (res.ok) {
-                    const postRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/new`, {
-                    method: "POST",
-                    headers: { "Authorization": `Bearer ${token}`,  "content-type": "application/json", },
-                    body: JSON.stringify(postObj),
-                    })
-                    const data = await postRes.json();
-                    if (data.msg) {
-                        const id = data.post.id;
-                        setDrafts((previousDrafts) => {
-                            return [...previousDrafts, data.post]
-                            });
-                        navigate(`/draft/${id}`);
-                    } else {
-                        setErrors(data.errors.map((error) => error.msg));
-                    }
+                const data = await postRes.json();
+                if (data.msg) {
+                    const id = data.post.id;
+                    setDrafts((previousDrafts) => {
+                        return [...previousDrafts, data.post]
+                        });
+                    navigate(`/draft/${id}`);
+                } else {
+                    setErrors(data.errors.map((error) => error.msg));
                 }
             } else {
                 console.log("Not authorised");
@@ -48,8 +41,9 @@ function WritePost() {
         }
     }
 
-    async function publishPost(e, id) {
+    async function publishPost(e, postId) {
         e.preventDefault();
+        
     }
     
 
