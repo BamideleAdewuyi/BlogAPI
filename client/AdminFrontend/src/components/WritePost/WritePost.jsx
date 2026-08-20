@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Error from "../Error/Error";
 
 function WritePost() {
-    const {user, setUser} = useOutletContext();
+    const {user, setDrafts} = useOutletContext();
     const [title, setTitle] = useState('');
     const [text, setText] = useState('');
     const [errors, setErrors] = useState([]);
@@ -30,8 +30,10 @@ function WritePost() {
                     })
                     const data = await postRes.json();
                     if (data.msg) {
-                            console.log(data.msg);
-                            navigate('/');
+                            setDrafts((previousDrafts) => {
+                                return [...previousDrafts, data.post]
+                                });
+                            navigate('/drafts');
                     } else {
                         setErrors(data.errors.map((error) => error.msg));
                     }
