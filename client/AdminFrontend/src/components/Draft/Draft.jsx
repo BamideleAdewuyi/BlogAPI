@@ -7,8 +7,6 @@ function Draft() {
     const [notFound, setNotFound] = useState(false);
     const [draft, setDraft] = useState();
     const [author, setAuthor] = useState(null);
-    const [errors, setErrors] = useState([]);
-    const {user, setUser} = useOutletContext();
 
     useEffect(() => {
         async function getDraft() {
