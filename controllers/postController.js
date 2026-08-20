@@ -59,7 +59,8 @@ async function publishPostPost(req, res) {
     const postId = Number(req.body.postId);
     const post = await db.publishPost({ postId });
     return res.status(201).json({
-      msg: "Post published"
+      msg: "Post published",
+      post: post,
     })
 }
 
