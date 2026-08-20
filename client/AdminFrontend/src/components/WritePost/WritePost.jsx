@@ -30,10 +30,11 @@ function WritePost() {
                     })
                     const data = await postRes.json();
                     if (data.msg) {
-                            setDrafts((previousDrafts) => {
-                                return [...previousDrafts, data.post]
-                                });
-                            navigate('/drafts');
+                        const id = data.post.id;
+                        setDrafts((previousDrafts) => {
+                            return [...previousDrafts, data.post]
+                            });
+                        navigate(`/draft/${id}`);
                     } else {
                         setErrors(data.errors.map((error) => error.msg));
                     }
