@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Error from "../Error/Error";
 
 function WritePost() {
-    const {user, setDrafts} = useOutletContext();
+    const {user, setDrafts, setPosts} = useOutletContext();
     const [title, setTitle] = useState('');
     const [text, setText] = useState('');
     const [errors, setErrors] = useState([]);
@@ -24,14 +24,25 @@ function WritePost() {
                 });
                 const data = await postRes.json();
                 if (data.msg) {
+                    const id = data.post.id;
                     if (isDraft) {
-                        const id = data.post.id;
                         setDrafts((previousDrafts) => {
                             return [...previousDrafts, data.post]
                             });
                         navigate(`/draft/${id}`);
                     } else {
-                        
+                        const publishPostRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/publish`, {
+                            method: "POST",
+                            headers: { "Authorization": `Bearer ${token}`,  "content-type": "application/json", },
+                            body: JSON.stringify({ postId: id }),
+                        });
+                        const publishData = await publishPostRes.json();
+                        if (publishData.msg) {
+                            setPosts((previousPosts) => {
+                                return [...previousPosts, publishData.post]
+                            });
+                            navigate(`/post/${id}`);
+                        }
                     }
                 } else {
                     setErrors(data.errors.map((error) => error.msg));
@@ -48,7 +59,7 @@ function WritePost() {
     return(
         <>
             <h1>Write a new post</h1>
-            <form>
+            <form onSubmit={(e) => createPost(e, authorId, title, text, false)}>
                 <label htmlFor="title">Title</label>
                 <input value={title} type="text" name="title" id="title" onChange={e => setTitle(e.target.value)}/>
                 <label htmlFor="text">Write post here</label>
