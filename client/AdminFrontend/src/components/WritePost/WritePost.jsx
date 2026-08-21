@@ -12,7 +12,7 @@ function WritePost() {
     const navigate = useNavigate();
     const authorId = user.id;
     
-    async function createPost(e, authorId, title, text) {
+    async function createPost(e, authorId, title, text, isDraft) {
         e.preventDefault();
         try {
             const token = localStorage.getItem("token");
@@ -24,11 +24,15 @@ function WritePost() {
                 });
                 const data = await postRes.json();
                 if (data.msg) {
-                    const id = data.post.id;
-                    setDrafts((previousDrafts) => {
-                        return [...previousDrafts, data.post]
-                        });
-                    navigate(`/draft/${id}`);
+                    if (isDraft) {
+                        const id = data.post.id;
+                        setDrafts((previousDrafts) => {
+                            return [...previousDrafts, data.post]
+                            });
+                        navigate(`/draft/${id}`);
+                    } else {
+                        
+                    }
                 } else {
                     setErrors(data.errors.map((error) => error.msg));
                 }
@@ -49,7 +53,7 @@ function WritePost() {
                 <input value={title} type="text" name="title" id="title" onChange={e => setTitle(e.target.value)}/>
                 <label htmlFor="text">Write post here</label>
                 <input value={text} type="text" name="text" id="text" onChange={e => setText(e.target.value)} />
-                <button type="button" onClick={(e) => createPost(e, authorId, title, text)}>Save draft</button>
+                <button type="button" onClick={(e) => createPost(e, authorId, title, text, true)}>Save draft</button>
                 <button type="submit">Publish</button>
             </form>
         </>
