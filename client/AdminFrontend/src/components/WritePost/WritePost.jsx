@@ -67,6 +67,14 @@ function WritePost() {
                 <button type="button" onClick={(e) => createPost(e, authorId, title, text, true)}>Save draft</button>
                 <button type="submit">Publish</button>
             </form>
+            {errors.length > 0 &&
+            <>
+                <ul>
+                    {errors.map((error, index) => (
+                        <li key={index}><Error error={error} /></li>
+                    ))}
+                </ul>
+            </> }
         </>
     )
 }
