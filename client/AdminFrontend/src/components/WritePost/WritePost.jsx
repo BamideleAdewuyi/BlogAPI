@@ -21,7 +21,7 @@ function WritePost() {
                 method: "POST",
                 headers: { "Authorization": `Bearer ${token}`,  "content-type": "application/json", },
                 body: JSON.stringify({authorId, title, text}),
-                })
+                });
                 const data = await postRes.json();
                 if (data.msg) {
                     const id = data.post.id;
@@ -40,12 +40,6 @@ function WritePost() {
             console.log(error);
         }
     }
-
-    async function publishPost(e, postId) {
-        e.preventDefault();
-        
-    }
-    
 
     return(
         <>
