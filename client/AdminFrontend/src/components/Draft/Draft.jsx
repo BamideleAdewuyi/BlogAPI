@@ -58,6 +58,7 @@ function Draft() {
                 <p>{draft.text}</p>
                 <p>by {author.username}</p>
                 <button type="button">Edit</button>
+                <button type="button">Delete</button>
             </div>
         )
     } else {
