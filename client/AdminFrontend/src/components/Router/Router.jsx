@@ -6,6 +6,7 @@ import Post from '../Post/Post'
 import Drafts from '../Drafts/Drafts'
 import WritePost from '../WritePost/WritePost'
 import Draft from '../Draft/Draft'
+import EditDraft from '../EditDraft/EditDraft'
 
 const router = createBrowserRouter([
   {
