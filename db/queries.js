@@ -80,7 +80,10 @@ async function createNewPost({ authorId, title, text }) {
 async function publishPost({ postId }) {
     const post = prisma.post.update({
         where: { id: postId },
-        data: { published: true },
+        data: { 
+            published: true,
+            postedAt: Date.now(),
+        },
     });
     return post;
 }
