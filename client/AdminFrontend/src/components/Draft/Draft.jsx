@@ -1,4 +1,4 @@
-import { useParams, Link, Outlet, useOutletContext } from "react-router";
+import { useParams, useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 
 function Draft() {
@@ -7,6 +7,7 @@ function Draft() {
     const [notFound, setNotFound] = useState(false);
     const [draft, setDraft] = useState();
     const [author, setAuthor] = useState(null);
+    const navigate = useNavigate();
 
     useEffect(() => {
         async function getDraft() {
@@ -57,7 +58,7 @@ function Draft() {
                 <h1>{draft.title}</h1>
                 <p>{draft.text}</p>
                 <p>by {author.username}</p>
-                <button type="button">Edit</button>
+                <button onClick={() => navigate(`/editdraft/${draft.id}`)} type="button">Edit</button>
                 <button type="button">Delete</button>
             </div>
         )
