@@ -5,6 +5,9 @@ function EditDraft() {
     const draftId = params.draftId;
     const [draft, setDraft] = useState();
     const [notFound, setNotFound] = useState(false);
+    const [title, setTitle] = useState('');
+    const [text, setText] = useState('');
+    const [errors, setErrors] = useState([]);
     useEffect(() => {
             async function getDraft() {
                 const token = localStorage.getItem("token");
@@ -20,6 +23,8 @@ function EditDraft() {
                             return;
                         } else {
                             setDraft(json.draft);
+                            setTitle(json.draft.title)
+                            setText(json.draft.text)
                         }
     
                     } catch (error) {
@@ -28,7 +33,8 @@ function EditDraft() {
                 }
             }
             getDraft();
-        }, [])
+        }, []);
+ 
     if (notFound) {
         return(
             <h1>Draft not found</h1>
@@ -36,7 +42,14 @@ function EditDraft() {
     } else if (draft) {
         return(
             <>
-                <h1>Edit {draft.title}</h1>
+                <form>
+                    <label htmlFor="title">Edit Title</label>
+                    <input type="text" id="title" value={title} onChange={e => setTitle(e.target.value)}/>
+                    <label htmlFor="text">Edit Post</label>
+                    <input value={text} type="text" name="text" id="text" onChange={e => setText(e.target.value)}/>
+                    <button type="button">Save changes</button>
+                    <button type="button">Save and publish</button>
+                </form>
             </>
         )
     } else {
