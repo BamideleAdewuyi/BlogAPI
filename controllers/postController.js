@@ -64,7 +64,7 @@ async function publishPostPost(req, res) {
     })
 }
 
-async function deletePost(req, res) {
+async function deletePostDelete(req, res) {
     const postId = req.body.postId;
     const deletedPost = await db.deletePost({ postId });
     res.redirect("/");
@@ -76,7 +76,7 @@ module.exports = {
     allDraftsGet,
     newPostPost,
     publishPostPost,
-    deletePost,
+    deletePostDelete,
     postByIdGet,
     draftByIdGet,
 }
