@@ -1,4 +1,5 @@
 const db = require("../db/queries");
+const { post } = require("../lib/prisma");
 const validatePost = require("../validators/postValidator");
 const { validationResult, matchedData } = require("express-validator");
 
@@ -55,6 +56,26 @@ const newPostPost = [
     })
 ]
 
+const editPostPut = [
+  validatePost,
+  asyncHandler(async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+          return res.status(400).json({
+            errors: errors.array()
+      })
+    }
+
+    const { title, text } = matchedData(req);
+    const postId = Number(req.body.postId);
+    const editedPost = await db.editPost({ postId, title, text });
+    return res.status(201).json({
+      msg: "Post edited",
+      post: editedPost,
+    });
+  })
+]
+
 async function publishPostPost(req, res) {
     const postId = Number(req.body.postId);
     const post = await db.publishPost({ postId });
@@ -75,6 +96,7 @@ module.exports = {
     allPublishedPostsGet,
     allDraftsGet,
     newPostPost,
+    editPostPut,
     publishPostPost,
     deletePostDelete,
     postByIdGet,
