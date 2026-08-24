@@ -1,13 +1,15 @@
-import { useParams } from "react-router";
+import { useParams, useOutletContext, useNavigate } from "react-router";
 import { useState, useEffect } from "react";
 function EditDraft() {
     let params = useParams();
+    const {setDrafts, setPosts} = useOutletContext();
     const draftId = params.draftId;
     const [draft, setDraft] = useState();
     const [notFound, setNotFound] = useState(false);
     const [title, setTitle] = useState('');
     const [text, setText] = useState('');
     const [errors, setErrors] = useState([]);
+    const navigate = useNavigate();
     useEffect(() => {
             async function getDraft() {
                 const token = localStorage.getItem("token");
@@ -34,7 +36,56 @@ function EditDraft() {
             }
             getDraft();
         }, []);
- 
+    
+    async function editDraft(e, postId, title, text, isDraft) {
+        e.preventDefault();
+        const token = localStorage.getItem("token");
+        const editObj = { postId, title, text }
+        if (token) {
+            try {
+                const editRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/edit/${draft.id}`, {
+                    method: "PUT",
+                    headers: { "Authorization": `Bearer ${token}`,  "content-type": "application/json", },
+                    body: JSON.stringify(editObj),
+                });
+                const data = await editRes.json();
+                if (data.msg) {
+                    const id = data.post.id;
+                    if (isDraft) {
+                        setDrafts((previousDrafts) => {
+                            return previousDrafts.map((draft) => {
+                                if (draft.id == id) {
+                                    return data.post;
+                                } else {
+                                    return draft
+                                }
+                            })
+                            });
+                        navigate(`/draft/${id}`);
+                    } else {
+                        const publishPostRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/publish`, {
+                            method: "POST",
+                            headers: { "Authorization": `Bearer ${token}`,  "content-type": "application/json", },
+                            body: JSON.stringify({ postId: id }),
+                        });
+                        const publishData = await publishPostRes.json();
+                        if (publishData.msg) {
+                            setPosts((previousPosts) => {
+                                return [...previousPosts, publishData.post]
+                            });
+                            navigate(`/post/${id}`);
+                        }
+                    }
+                } else {
+                    setErrors(data.errors.map((error) => error.msg));
+                }
+            } catch (error) {
+                console.log(error);
+            }
+        } else {
+            console.log("Not authorised");
+        }
+    }
     if (notFound) {
         return(
             <h1>Draft not found</h1>
@@ -47,8 +98,8 @@ function EditDraft() {
                     <input type="text" id="title" value={title} onChange={e => setTitle(e.target.value)}/>
                     <label htmlFor="text">Edit Post</label>
                     <input value={text} type="text" name="text" id="text" onChange={e => setText(e.target.value)}/>
-                    <button type="button">Save changes</button>
-                    <button type="button">Save and publish</button>
+                    <button type="button" onClick={(e) => editDraft(e, draftId, title, text, true)}>Save changes</button>
+                    <button type="button" onClick={(e) => editDraft(e, draftId, title, text, false)}>Save and publish</button>
                 </form>
             </>
         )
