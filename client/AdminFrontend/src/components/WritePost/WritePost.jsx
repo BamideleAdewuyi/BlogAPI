@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { useOutletContext } from "react-router";
-import { useNavigate } from "react-router-dom";
+import { useOutletContext, useNavigate } from "react-router";
 import Error from "../Error/Error";
 
 function WritePost() {
@@ -12,7 +11,7 @@ function WritePost() {
     const navigate = useNavigate();
     const authorId = user.id;
     
-    async function createPost(e, authorId, title, text, isDraft) {
+    async function createPost(e, authorId, title, text, isPublished) {
         e.preventDefault();
         try {
             const token = localStorage.getItem("token");
@@ -25,7 +24,7 @@ function WritePost() {
                 const data = await postRes.json();
                 if (data.msg) {
                     const id = data.post.id;
-                    if (isDraft) {
+                    if (!isPublished) {
                         setDrafts((previousDrafts) => {
                             return [...previousDrafts, data.post]
                             });
@@ -59,12 +58,12 @@ function WritePost() {
     return(
         <>
             <h1>Write a new post</h1>
-            <form onSubmit={(e) => createPost(e, authorId, title, text, false)}>
+            <form onSubmit={(e) => createPost(e, authorId, title, text, true)}>
                 <label htmlFor="title">Title</label>
                 <input value={title} type="text" name="title" id="title" onChange={e => setTitle(e.target.value)}/>
                 <label htmlFor="text">Write post here</label>
                 <input value={text} type="text" name="text" id="text" onChange={e => setText(e.target.value)} />
-                <button type="button" onClick={(e) => createPost(e, authorId, title, text, true)}>Save draft</button>
+                <button type="button" onClick={(e) => createPost(e, authorId, title, text, false)}>Save draft</button>
                 <button type="submit">Publish</button>
             </form>
             {errors.length > 0 &&
