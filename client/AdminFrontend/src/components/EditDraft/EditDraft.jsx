@@ -1,5 +1,6 @@
 import { useParams, useOutletContext, useNavigate } from "react-router";
 import { useState, useEffect } from "react";
+import Error from "../Error/Error";
 function EditDraft() {
     let params = useParams();
     const {setDrafts, setPosts} = useOutletContext();
@@ -101,6 +102,14 @@ function EditDraft() {
                     <button type="button" onClick={(e) => editDraft(e, draftId, title, text, true)}>Save changes</button>
                     <button type="button" onClick={(e) => editDraft(e, draftId, title, text, false)}>Save and publish</button>
                 </form>
+                {errors.length > 0 && 
+                <>
+                    <ul>
+                        {errors.map((error, index) => (
+                            <li key={index}><Error error={error} /></li>
+                        ))}
+                    </ul>
+                </>}
             </>
         )
     } else {
