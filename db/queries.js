@@ -110,8 +110,10 @@ async function editPost({ postId, title, text }) {
 async function checkEdit({ postId, title }) {
     const post = await prisma.post.findFirst({
         where: {
-            id: postId,
-            title: title
+            title: title,
+            NOT: {
+                id: postId
+            },
         }
     })
     return post;
