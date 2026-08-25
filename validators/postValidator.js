@@ -8,10 +8,18 @@ const titleInUseErr = "Title already in use";
 const validatePost = [
     body("title").trim()
         .isLength({ min: 1 }).withMessage(`Title ${lengthErr}`)
-        .custom(async value => {
-                    const post = await db.findPostByTitle({ title: value });
-                    if (post) {
-                        throw new Error(titleInUseErr);
+        .custom(async (value, meta) => {
+                    if (meta.req.params.postId) {
+                        const postId = Number(meta.req.params.postId);
+                        const post = await db.checkEdit({ postId, title: value });
+                        if (post) {
+                            throw new Error(titleInUseErr);
+                        }
+                    } else {
+                        const post = await db.findPostByTitle({ title: value });
+                        if (post) {
+                            throw new Error(titleInUseErr);
+                        }
                     }
                 }),
     body("text").trim()
