@@ -1,6 +1,7 @@
 const { Router } = require("express");
 const commentController = require("../controllers/commentController");
 const commentRouter = Router();
+const checkToken = require('./checkToken');
 
 commentRouter.get('/', commentController.allCommentsGet);
 commentRouter.get('/comment/onPost/:postId', commentController.commentByPostIdGet);
