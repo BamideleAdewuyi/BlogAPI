@@ -71,21 +71,26 @@ function Post() {
         e.preventDefault();
         const deleteObj = { commentId: Number(commentId) };
         try {
-            const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/comment/delete`, {
-            method: "DELETE",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify(deleteObj)
-        })
-        if (!res.ok) {
-            throw new Error(`HTTP error! status: ${res.status}`);
-        }
-        const data = await res.json();
-        if (data.msg) {
-            console.log(data.msg)
-            await getComments();
-        } else if (data.errors) {
-            setErrors(data.errors.map((error) => error.msg));
-        }
+            const token = localStorage.getItem("token");
+            if (token) {
+                const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/comment/delete`, {
+                method: "DELETE",
+                headers: { "Authorization": `Bearer ${token}`, "content-type": "application/json" },
+                body: JSON.stringify(deleteObj)
+                })
+                if (!res.ok) {
+                    throw new Error(`HTTP error! status: ${res.status}`);
+                }
+                const data = await res.json();
+                if (data.msg) {
+                    console.log(data.msg)
+                    await getComments();
+                } else if (data.errors) {
+                    setErrors(data.errors.map((error) => error.msg));
+                }
+            } else {
+                console.log("Not authorised");
+            }
         } catch (error) {
             console.error(`Failed to delete comment: ${error}`);
         }
