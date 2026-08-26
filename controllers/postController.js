@@ -88,7 +88,10 @@ async function publishPostPost(req, res) {
 async function deletePostDelete(req, res) {
     const postId = Number(req.body.postId);
     const deletedPost = await db.deletePost({ postId });
-    return res.status(200).json({msg: "Post deleted"});
+    return res.status(200).json({
+      msg: "Post deleted",
+      postId: postId
+    });
 }
 
 module.exports = {
