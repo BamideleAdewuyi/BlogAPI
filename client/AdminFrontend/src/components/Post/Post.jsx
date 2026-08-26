@@ -90,12 +90,11 @@ function Post() {
                 <h1>{post.title}</h1>
                 <p>{post.text}</p>
                 <p>by {author.username}</p>
+                {user && <button type="button">Delete</button>}
                 <h2>Comments</h2>
-                <div>
-                    {user ? 
-                        <CommentOnPost key={postId} setComments={setComments} postId={Number(postId)} authorId={user.id}/>
-                    :   <p key={postId}><Link state={{ postId: post.id }} className="link" to="/login">Log in</Link> to post a comment</p>}
-                </div>
+                {user ? 
+                    <CommentOnPost key={postId} setComments={setComments} postId={Number(postId)} authorId={user.id}/>
+                :   <p key={postId}><Link state={{ postId: post.id }} className="link" to="/login">Log in</Link> to post a comment</p>}
                 <div>
                     {comments.length != 0  ? 
                         comments.map(({id, authorId}) => (
