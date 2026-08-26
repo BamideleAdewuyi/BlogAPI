@@ -1,4 +1,4 @@
-import { useParams, Link, Outlet, useOutletContext } from "react-router";
+import { useParams, Link, useOutletContext, useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 import Comment from "../Comment/Comment";
 import CommentOnPost from "../CommentOnPost/CommentOnPost";
@@ -12,7 +12,8 @@ function Post() {
     const [comments, setComments] = useState();
     const [author, setAuthor] = useState(null);
     const [errors, setErrors] = useState([]);
-    const {user, setPosts} = useOutletContext();
+    const {user, posts, setPosts} = useOutletContext();
+    const navigate = useNavigate();
     useEffect(() => {
         async function getPost() {
             setNotFound(false);
@@ -41,6 +42,30 @@ function Post() {
     useEffect(() => {
         getComments();
     }, [postId]);
+
+    async function deletePost(e, postId) {
+        e.preventDefault();
+        try {
+            const token = localStorage.getItem("token");
+            if (token) {
+                const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/delete`, {
+                    method: "DELETE",
+                    headers: {"Authorization": `Bearer ${token}`,  "content-type": "application/json",},
+                    body: JSON.stringify({ postId }),
+                });
+                const data = await res.json();
+                if (data.msg) {
+                    const id = data.postId;
+                    setPosts(posts.filter(post => post.id != id));
+                    navigate('/');
+                }
+            } else {
+                console.log("Not authorised");
+            }
+        } catch(error) {
+            console.log(error);
+        }
+    }
 
     async function deleteComment(e, commentId) {
         e.preventDefault();
@@ -78,7 +103,7 @@ function Post() {
             }
         }
         getAuthor();
-    }, [post?.authorId]);
+    }, [post]);
 
     if (notFound) {
         return(
@@ -90,7 +115,7 @@ function Post() {
                 <h1>{post.title}</h1>
                 <p>{post.text}</p>
                 <p>by {author.username}</p>
-                {user && <button type="button">Delete</button>}
+                {user && <button type="button" onClick={(e) => deletePost(e, post.id)}>Delete</button>}
                 <h2>Comments</h2>
                 {user ? 
                     <CommentOnPost key={postId} setComments={setComments} postId={Number(postId)} authorId={user.id}/>
