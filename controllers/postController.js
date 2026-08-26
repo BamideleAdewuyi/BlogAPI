@@ -88,7 +88,7 @@ async function publishPostPost(req, res) {
 async function deletePostDelete(req, res) {
     const postId = req.body.postId;
     const deletedPost = await db.deletePost({ postId });
-    res.redirect("/");
+    return res.status(200).json({msg: "Post deleted"});
 }
 
 module.exports = {
