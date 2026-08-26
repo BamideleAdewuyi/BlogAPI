@@ -132,7 +132,12 @@ function Post() {
                 <h1>{post.title}</h1>
                 <p>{post.text}</p>
                 <p>by {author.username}</p>
-                {user && <button type="button" onClick={() => setOpen(true)} >Delete</button>}
+                {user && 
+                    <>
+                        <button type="button">Edit</button>
+                        <button type="button" onClick={() => setOpen(true)} >Delete</button>
+                    </>
+                }
                 {user && 
                     <dialog ref={ref} className="deletePostDialog">
                         <p>Delete this post?</p>
