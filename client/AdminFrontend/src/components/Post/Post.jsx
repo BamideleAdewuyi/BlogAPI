@@ -12,7 +12,7 @@ function Post() {
     const [comments, setComments] = useState();
     const [author, setAuthor] = useState(null);
     const [errors, setErrors] = useState([]);
-    const {user, setUser} = useOutletContext();
+    const {user, setPosts} = useOutletContext();
     useEffect(() => {
         async function getPost() {
             setNotFound(false);
