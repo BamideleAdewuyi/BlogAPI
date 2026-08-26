@@ -7,6 +7,7 @@ import Drafts from '../Drafts/Drafts'
 import WritePost from '../WritePost/WritePost'
 import Draft from '../Draft/Draft'
 import EditDraft from '../EditDraft/EditDraft'
+import EditPost from '../EditPost/EditPost'
 
 const router = createBrowserRouter([
   {
@@ -19,7 +20,8 @@ const router = createBrowserRouter([
         {path: "/draft/:draftId", element: <Draft />},
         {path: "/drafts", element: <Drafts />},
         {path: "/writepost", element: <WritePost />},
-        {path: "/editdraft/:draftId", element: <EditDraft />}
+        {path: "/editdraft/:draftId", element: <EditDraft />},
+        {path: "/editpost/:postId", element: <EditPost />}
     ]
   }
 ])
