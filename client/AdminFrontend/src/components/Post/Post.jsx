@@ -134,7 +134,7 @@ function Post() {
                 <p>by {author.username}</p>
                 {user && 
                     <>
-                        <button type="button">Edit</button>
+                        <button type="button" onClick={() => navigate(`/editpost/${postId}`)}>Edit</button>
                         <button type="button" onClick={() => setOpen(true)} >Delete</button>
                     </>
                 }
