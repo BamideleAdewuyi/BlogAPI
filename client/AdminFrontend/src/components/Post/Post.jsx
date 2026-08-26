@@ -1,5 +1,5 @@
 import { useParams, Link, useOutletContext, useNavigate } from "react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Comment from "../Comment/Comment";
 import CommentOnPost from "../CommentOnPost/CommentOnPost";
 import Error from "../Error/Error";
@@ -12,8 +12,10 @@ function Post() {
     const [comments, setComments] = useState();
     const [author, setAuthor] = useState(null);
     const [errors, setErrors] = useState([]);
+    const [open, setOpen] = useState(false);
     const {user, posts, setPosts} = useOutletContext();
     const navigate = useNavigate();
+    const ref = useRef();
     useEffect(() => {
         async function getPost() {
             setNotFound(false);
@@ -110,6 +112,16 @@ function Post() {
         getAuthor();
     }, [post]);
 
+    useEffect(() => {
+        if (ref.current) {
+            if (open) {
+                ref.current.showModal();
+            } else {
+                ref.current.close();
+            }
+        }
+    }, [open])
+
     if (notFound) {
         return(
             <h1>Post not found</h1>
@@ -120,7 +132,14 @@ function Post() {
                 <h1>{post.title}</h1>
                 <p>{post.text}</p>
                 <p>by {author.username}</p>
-                {user && <button type="button" onClick={(e) => deletePost(e, post.id)}>Delete</button>}
+                {user && <button type="button" onClick={() => setOpen(true)} >Delete</button>}
+                {user && 
+                    <dialog ref={ref} className="deletePostDialog">
+                        <p>Delete this post?</p>
+                        <button type="button" onClick={(e) => deletePost(e, post.id)}>Delete</button>
+                        <button type="button" onClick={() => setOpen(false)}>Close</button>
+                    </dialog>
+                }
                 <h2>Comments</h2>
                 {user ? 
                     <CommentOnPost key={postId} setComments={setComments} postId={Number(postId)} authorId={user.id}/>
