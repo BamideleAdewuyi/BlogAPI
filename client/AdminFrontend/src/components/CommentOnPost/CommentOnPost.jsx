@@ -10,23 +10,27 @@ function CommentOnPost({ postId, authorId, setComments}) {
         e.preventDefault();
         const commentObj = { postId, authorId, text };
         try {
-            const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/comment/new`, {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify(commentObj)
-        }).then((res) => {
-            return res.json();
-        }).then((data) => {
-            if (data.msg) {
-                console.log(data.msg);
-                setComments((previousComments) => {
-                    return [...previousComments, data.comment]
-                });
-                setText('');
+            const token = localStorage.getItem("token");
+            if (token) {
+                const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/comment/new`, {
+                method: "POST",
+                headers: { "Authorization": `Bearer ${token}`, "content-type": "application/json" },
+                body: JSON.stringify(commentObj)
+                }).then((res) => {
+                    return res.json();
+                }).then((data) => {
+                    if (data.msg) {
+                        setComments((previousComments) => {
+                            return [...previousComments, data.comment]
+                        });
+                        setText('');
+                    } else {
+                        setErrors(data.errors.map((error) => error.msg));
+                    }
+                })
             } else {
-                setErrors(data.errors.map((error) => error.msg));
+                console.log("Not authorised")
             }
-        })
 
         } catch (error) {
             console.log(error);
