@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { useOutletContext } from "react-router";
 import PostPreview from "../PostPreview/PostPreview";
 
