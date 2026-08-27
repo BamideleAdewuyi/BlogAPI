@@ -1,8 +1,9 @@
 import { Link } from "react-router";
+import styles from "./Navbar.module.css"
 
 function Navbar({ user, setUser }) {
     return (
-        <>
+        <div className={styles.container}>
             <nav>
                  <Link className="link" to="/">Home</Link>
                  {user ? 
@@ -17,7 +18,7 @@ function Navbar({ user, setUser }) {
                  <Link className="link" to="/createAccount">Create Account</Link>
                  </> }
             </nav>
-        </>
+        </div>
     )
 };
 
