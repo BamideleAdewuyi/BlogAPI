@@ -90,6 +90,7 @@ function Post() {
                 <h1>{post.title}</h1>
                 <p>{post.text}</p>
                 <p>by {author.username}</p>
+                <p>Published: {new Date(post.postedAt).toLocaleDateString('en-uk', { weekday:"long", year:"numeric", month:"short", day:"numeric"})}</p>
                 <h2>Comments</h2>
                 <div>
                     {user ? 
