@@ -12,7 +12,7 @@ function CommentOnPost({ postId, authorId, setComments}) {
         const token = localStorage.getItem("token");
         if (token) {
             try {
-                const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/comment/new`, {
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/comment/new`, {
                 method: "POST",
                 headers: { "Authorization": `Bearer ${token}`, "content-type": "application/json" },
                 body: JSON.stringify(commentObj)

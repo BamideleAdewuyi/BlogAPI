@@ -16,7 +16,7 @@ function CreateAccount() {
         e.preventDefault();
         const userObj = { username, password, confirmPassword };
         try {
-            const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/user/new`, {
+            const res = await fetch(`${import.meta.env.VITE_API_PORT}/user/new`, {
             method: "POST",
             headers: { "content-type": "application/json" },
             body: JSON.stringify(userObj)
