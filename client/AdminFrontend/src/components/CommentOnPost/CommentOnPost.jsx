@@ -16,10 +16,9 @@ function CommentOnPost({ postId, authorId, setComments}) {
                 method: "POST",
                 headers: { "Authorization": `Bearer ${token}`, "content-type": "application/json" },
                 body: JSON.stringify(commentObj)
-                }).then((res) => {
-                    return res.json();
-                }).then((data) => {
-                    if (data.msg) {
+                })
+                const data = await res.json();
+                if (data.msg) {
                         setComments((previousComments) => {
                             return [...previousComments, data.comment]
                         });
@@ -27,7 +26,6 @@ function CommentOnPost({ postId, authorId, setComments}) {
                     } else {
                         setErrors(data.errors.map((error) => error.msg));
                     }
-                })
             } else {
                 console.log("Not authorised")
             }
