@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Comment from "../Comment/Comment";
 import CommentOnPost from "../CommentOnPost/CommentOnPost";
 import Error from "../Error/Error";
+import styles from "./Post.module.css";
 
 function Post() {
     let params = useParams();
@@ -86,7 +87,7 @@ function Post() {
         )
     } else if (post && author && comments) {
         return(
-            <div className="post">
+            <div className={styles.post}>
                 <h1>{post.title}</h1>
                 <p>{post.text}</p>
                 <p>by {author.username}</p>
@@ -95,7 +96,7 @@ function Post() {
                 <div>
                     {user ? 
                         <CommentOnPost key={postId} setComments={setComments} postId={Number(postId)} authorId={user.id}/>
-                    :   <p key={postId}><Link state={{ postId: post.id }} className="link" to="/login">Log in</Link> to post a comment</p>}
+                    :   <p key={postId}><Link state={{ postId: post.id }} className={styles.link} to="/login">Log in</Link> to post a comment</p>}
                 </div>
                 <div>
                     {comments.length != 0  ? 
