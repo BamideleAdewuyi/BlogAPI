@@ -1,5 +1,6 @@
 import { useOutletContext } from "react-router";
 import PostPreview from "../PostPreview/PostPreview";
+import styles from "./Homepage.module.css"
 
 function Homepage() {
     const {posts, setPosts} = useOutletContext();
