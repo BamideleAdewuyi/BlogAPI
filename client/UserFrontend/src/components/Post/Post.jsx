@@ -101,7 +101,7 @@ function Post() {
                 <div>
                     {comments.length != 0  ? 
                         comments.map(({id, authorId}) => (
-                            <div key={id}>
+                            <div className={styles.comment} key={id}>
                                 <Comment key={id} id={id}/>
                                 {user && user.id == authorId && 
                                 <>

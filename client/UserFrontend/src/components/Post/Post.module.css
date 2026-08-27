@@ -1,0 +1,10 @@
+.post {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.comment {
+    margin: 1em;
+    outline: 1px solid gray;
+}
