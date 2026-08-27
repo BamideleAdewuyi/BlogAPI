@@ -16,7 +16,7 @@ function WritePost() {
         try {
             const token = localStorage.getItem("token");
             if (token) {
-                const postRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/new`, {
+                const postRes = await fetch(`${import.meta.env.VITE_API_PORT}/post/new`, {
                 method: "POST",
                 headers: { "Authorization": `Bearer ${token}`,  "content-type": "application/json", },
                 body: JSON.stringify({authorId, title, text}),
@@ -30,7 +30,7 @@ function WritePost() {
                             });
                         navigate(`/draft/${id}`);
                     } else {
-                        const publishPostRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/publish`, {
+                        const publishPostRes = await fetch(`${import.meta.env.VITE_API_PORT}/post/publish`, {
                             method: "POST",
                             headers: { "Authorization": `Bearer ${token}`,  "content-type": "application/json", },
                             body: JSON.stringify({ postId: id }),
