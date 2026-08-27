@@ -18,7 +18,7 @@ function EditPost() {
             const token = localStorage.getItem("token");
             if (token) {
                 try {
-                    const postRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/${postId}`,{
+                    const postRes = await fetch(`${import.meta.env.VITE_API_PORT}/post/${postId}`,{
                         method: "GET",
                         headers: {"Authorization": `Bearer ${token}`},
                     })
@@ -46,7 +46,7 @@ function EditPost() {
         const editObj = { postId, title, text }
         if (token) {
             try {
-                const editRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/edit/${post.id}`, {
+                const editRes = await fetch(`${import.meta.env.VITE_API_PORT}/post/edit/${post.id}`, {
                     method: "PUT",
                     headers: { "Authorization": `Bearer ${token}`,  "content-type": "application/json", },
                     body: JSON.stringify(editObj),

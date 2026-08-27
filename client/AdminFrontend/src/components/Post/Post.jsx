@@ -20,7 +20,7 @@ function Post() {
         async function getPost() {
             setNotFound(false);
             try {
-                const res = await fetch(`http://localhost:8080/post/${postId}`);
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/post/${postId}`);
                 const json = await res.json();
                 setPost(json.post);
                 if (!json.post) setNotFound(true);
@@ -33,7 +33,7 @@ function Post() {
 
     async function getComments() {
             try {
-                const res = await fetch(`http://localhost:8080/comment/onPost/${postId}`);
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/comment/onPost/${postId}`);
                 const json = await res.json();
                 setComments(json.comments);
             } catch(error) {
@@ -50,7 +50,7 @@ function Post() {
         try {
             const token = localStorage.getItem("token");
             if (token) {
-                const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/delete`, {
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/post/delete`, {
                     method: "DELETE",
                     headers: {"Authorization": `Bearer ${token}`,  "content-type": "application/json",},
                     body: JSON.stringify({ postId }),
@@ -75,7 +75,7 @@ function Post() {
         try {
             const token = localStorage.getItem("token");
             if (token) {
-                const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/comment/delete`, {
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/comment/delete`, {
                 method: "DELETE",
                 headers: { "Authorization": `Bearer ${token}`, "content-type": "application/json" },
                 body: JSON.stringify(deleteObj)
@@ -102,7 +102,7 @@ function Post() {
         if (!post || !post.authorId) return;
         async function getAuthor() {
             try {
-                const res = await fetch(`http://localhost:8080/user/${post.authorId}`);
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/user/${post.authorId}`);
                 const json = await res.json();
                 setAuthor(json.user);
             } catch (error) {

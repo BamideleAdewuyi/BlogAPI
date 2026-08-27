@@ -41,7 +41,7 @@ function Draft() {
         if (!draft || !draft.authorId || author) return;
         async function getAuthor() {
             try {
-                const res = await fetch(`http://localhost:8080/user/${draft.authorId}`);
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/${draft.authorId}`);
                 const json = await res.json();
                 setAuthor(json.user);
             } catch (error) {
@@ -56,7 +56,7 @@ function Draft() {
         try {
             const token = localStorage.getItem("token");
             if (token) {
-                const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/delete`, {
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/post/delete`, {
                     method: "DELETE",
                     headers: {"Authorization": `Bearer ${token}`,  "content-type": "application/json",},
                     body: JSON.stringify({ postId: draftId }),

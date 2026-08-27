@@ -7,7 +7,7 @@ function Comment({ id }) {
     useEffect( () => {
         async function getComment() {
             try {
-                const res = await fetch(`http://localhost:8080/comment/${id}`);
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/${id}`);
                 const json = await res.json();
                 if (json.comment) {
                     setComment(json.comment);

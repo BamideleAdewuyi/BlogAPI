@@ -16,7 +16,7 @@ function EditDraft() {
                 const token = localStorage.getItem("token");
                 if (token) {
                     try {
-                        const draftRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/draft/${draftId}`,{
+                        const draftRes = await fetch(`${import.meta.env.VITE_API_PORT}/draft/${draftId}`,{
                             method: "GET",
                             headers: {"Authorization": `Bearer ${token}`},
                         })
@@ -44,7 +44,7 @@ function EditDraft() {
         const editObj = { postId, title, text }
         if (token) {
             try {
-                const editRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/edit/${draft.id}`, {
+                const editRes = await fetch(`${import.meta.env.VITE_API_PORT}/post/edit/${draft.id}`, {
                     method: "PUT",
                     headers: { "Authorization": `Bearer ${token}`,  "content-type": "application/json", },
                     body: JSON.stringify(editObj),
@@ -64,7 +64,7 @@ function EditDraft() {
                             });
                         navigate(`/draft/${id}`);
                     } else {
-                        const publishPostRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/post/publish`, {
+                        const publishPostRes = await fetch(`${import.meta.env.VITE_API_PORT}/post/publish`, {
                             method: "POST",
                             headers: { "Authorization": `Bearer ${token}`,  "content-type": "application/json", },
                             body: JSON.stringify({ postId: id }),

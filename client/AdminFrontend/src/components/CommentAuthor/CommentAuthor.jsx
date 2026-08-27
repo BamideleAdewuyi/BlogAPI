@@ -5,7 +5,7 @@ function CommentAuthor({ authorId }) {
     useEffect( () => {
         async function getCommentAuthor() {
             try {
-                const res = await fetch(`http://localhost:8080/user/${authorId}`);
+                const res = await fetch(`${import.meta.env.VITE_API_PORT}/${id}/${authorId}`);
                 const json = await res.json();
                 setCommentAuthor(json.user);
             } catch(error) {

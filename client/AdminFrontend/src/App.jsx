@@ -12,7 +12,7 @@ function App() {
   useEffect(() => {
     async function getPosts() {
       try {
-          const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/published`, );
+          const res = await fetch(`${import.meta.env.VITE_API_PORT}/published`, );
           const json = await res.json();
           setPosts(json.publishedPosts);
       } catch (error) {
@@ -27,7 +27,7 @@ function App() {
       try {
         const token = localStorage.getItem("token");
         if (token) {
-            const res = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/validate`, {
+            const res = await fetch(`${import.meta.env.VITE_API_PORT}/validate`, {
             method: "POST",
             headers: { "Authorization": `Bearer ${token}` },
           })
@@ -38,7 +38,7 @@ function App() {
             setUser(data);
             setIsLoading(false);
             try {
-                  const draftsRes = await fetch(`http://localhost:${import.meta.env.VITE_API_PORT}/drafts`, {
+                  const draftsRes = await fetch(`${import.meta.env.VITE_API_PORT}/drafts`, {
                   method: "GET",
                   headers: { "Authorization": `Bearer ${token}` },
                 });
