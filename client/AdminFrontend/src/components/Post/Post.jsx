@@ -110,7 +110,7 @@ function Post() {
             }
         }
         getAuthor();
-    }, [post]);
+    }, [post?.authorId]);
 
     useEffect(() => {
         if (ref.current) {
